@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>おかげ犬 試作</title>
+<meta name="claude:search" content="おかげ犬の試作画面。やってみたいことを犬に預け、人から人へ渡して3日間旅をさせるスマホ向けウェブアプリの見本。受け取る、ひと言や写真を添える、LINEで次の人へ渡す、すごろくの道で旅を見る、という流れを試せる。朱色と藍色の江戸風の絵柄。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#c13a22;--blue:#1e4a7a;--gold:#e6a21e;--teal:#7fb3a3;--green:#2d6b5a;--paper:#f3e7d0;--white:#fffaf0;--ink:#231d1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;font-weight:400;line-height:1.35;margin:0;text-wrap:balance;word-break:auto-phrase}
+p{margin:0}button,input,textarea,select{font:inherit;color:inherit}
+button,.btn{min-height:48px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;padding:13px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
+.btn.red{background:var(--red)}.btn.sub{background:var(--white);color:var(--ink)}.btn.line{background:#067a3d}
+#bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;padding:6px 12px;background:var(--ink);color:#fff;font-size:13px}
+#bar button{min-height:44px;padding:4px 12px;border:0;border-radius:8px;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
+#app{max-width:480px;min-height:100vh;margin:auto;background:var(--paper);overflow:hidden}
+.pad{padding:24px 20px 32px;display:grid;gap:18px}
+.stack{display:grid;gap:10px}
+.note{font-size:14px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav id="bar" aria-label="試作の画面切り替え"><span>試作の画面</span><button data-go="home">はじめ</button><button data-go="dog">受け取った人</button><button data-go="goal">3日後</button></nav>
+<style>
+.hero{position:relative;background:var(--red);color:var(--paper);text-align:center;padding:26px 20px 0;overflow:hidden}
+.hero h1{font-size:52px;line-height:1.1}.hero p{position:relative;font-weight:700}
+.hero .sun{position:absolute;left:50%;top:128px;width:290px;height:290px;margin-left:-145px;border-radius:50%;background:var(--paper)}
+.hero svg{position:relative;display:block;width:270px;margin:44px auto -14px}
+.sea{position:relative;height:42px;border-top:4px solid var(--ink);background:var(--blue)}
+.top{background:var(--blue);color:var(--paper);padding:22px 20px 0;text-align:center}
+.top h2{font-size:27px;color:#fff;margin:8px 0}.top svg{width:190px;display:block;margin:8px auto -8px}
+.days{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;border-radius:99px;padding:3px 16px;margin-top:10px}
+.board{position:relative;width:100%}.board>svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:31%;transform:translate(-50%,-34px);border:0;background:none;padding:0;text-align:center;font-size:13px;line-height:1.35;font-weight:700}
+.stop i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 5px;border:3px solid var(--ink);border-radius:50%;background:var(--white)}
+.stop i svg{width:42px;height:50px}.stop.me i{background:var(--gold)}.stop.end i{background:var(--red)}
+.stop .d{position:absolute;width:52px;right:-2px;top:-26px}
+.f{display:grid;gap:7px}.f>label,.f>b{font-weight:700}
+textarea,input[type=text],select{width:100%;min-height:48px;padding:11px 13px;font-size:16px;border:2px solid var(--ink);border-radius:10px;background:var(--white)}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--white);font-size:14px;text-align:start}
+.icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 2px}
+.icons label{display:grid;place-items:center;padding:4px 0;border-radius:10px;border:3px solid transparent;cursor:pointer;font-size:13px;line-height:1.3;white-space:nowrap}.icons img{width:44px;height:50px;object-fit:cover;border-radius:10px}.stop i img{width:62px;height:62px;border-radius:50%;object-fit:cover}.stop b{position:relative;white-space:nowrap;display:inline-block;padding:1px 6px;background:var(--paper);border-radius:6px}
+.icons input{position:absolute;opacity:0}.icons svg{width:100%;max-width:46px;height:50px}
+.icons label:has(:checked){border-color:var(--ink);background:var(--gold)}.icons label:has(:focus-visible){outline:3px solid var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{display:flex;align-items:center;gap:12px}.ph img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:2px solid var(--ink)}
+.file{position:relative;flex:1}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.file:has(:focus-visible){outline:3px solid var(--blue)}
+.err{color:#9c2412;font-weight:700}.err:empty{display:none}
+.thanks{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:18px}
+.thanks h3{font-size:19px;margin-bottom:6px}.thanks p{white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{width:min(340px,calc(100vw - 32px));border:0;background:none;padding:0;color:var(--ink)}dialog::backdrop{background:#231d1cb8}
+.mamori{padding:26px 22px 22px;clip-path:polygon(17% 0,83% 0,100% 11%,100% 100%,0 100%,0 11%);display:grid;gap:14px;text-align:center;color:#fff}
+.mamori h3{font-size:18px}.mamori .t{background:var(--white);color:var(--ink);padding:18px 16px;border:3px solid var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
+.mamori img,.mamori .t svg{display:block;width:100%;max-height:260px;object-fit:cover;margin-top:12px}
+</style>
+<main id="app"></main>
+<dialog id="dlg" aria-label="犬にくれたもの"></dialog>
+<script>
+// ▼ 設定はこの2つだけ。空のままだと、見本の画面になります。
+const API  = 'https://script.google.com/macros/s/AKfycbzvzFz0Dkx_2zwFrTp8kEz35zqeLPcjayFWC6Lmry1xS_mrpCNH7ZbT00XlbNr-BjSb/exec';  // Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）
+const LIFF = '';  // LINEミニアプリの本番用LIFF ID（なくてもリンクで回せます）
+// ▲
+{
+const LIVE=!!API;
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const COL=['#c13a22','#1e4a7a','#e6a21e','#7fb3a3','#fffaf0','#2d6b5a','#7b3f61','#8a5a34'];
+const PREF='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 海外'.split(' ');
+const K=c=>COL[(+c||0)%8];
+const ICON=(()=>{
+ const legs='<path d="M21 56v13h7V56m5 0v13h7V56" fill="#fffaf0"/>',robe=(c,b)=>`${legs}<path d="M20 27h21l7 31H13z" fill="${c}"/>${b?`<path d="M16 44h29" stroke="${b}" stroke-width="4"/>`:''}`,
+ face='<circle cx="30" cy="19" r="14" fill="#f5cfa6"/><g stroke="none" fill="#231d1c"><circle cx="25" cy="20" r="2"/><circle cx="35" cy="20" r="2"/></g><path d="M27 26q3 2 6 0" fill="none" stroke-width="2"/>',
+ hat='<path d="M3 25Q30-9 57 25 30 34 3 25z" fill="#e2c48a"/><path d="M17 17q13-7 26 0" fill="none" stroke-width="2"/>',
+ mage='<path d="M16 17Q18 5 30 5t14 12q-14-7-28 0z" fill="#33231d"/><path d="M26 6q4-8 9-2" fill="none" stroke-width="5"/>';
+ return [
+ ['旅人',robe('#c13a22','#e6a21e')+hat],['旅人',robe('#1e4a7a','#e6a21e')+hat],
+ ['僧侶',robe('#33312f')+'<path d="M36 28L15 50l-1 7h9L44 36z" fill="#e6a21e"/>'+face+'<path d="M22 9q4-3 8-3" fill="none" stroke="#fffaf0" stroke-width="2.5"/><path d="M41 42q9 4 4 12" fill="none" stroke="#8a5a34" stroke-width="4" stroke-dasharray="1 5"/>'],
+ ['殿様','<path d="M20 27h21l3 15 9 26H8l9-26z" fill="#7b3f61"/><path d="M14 44h33l6 24H8z" fill="#e6a21e"/><path d="M30 46v22M20 47l-4 21M41 47l4 21" stroke-width="1.8"/><path d="M20 27L4 34l7 12 9-4 10 3 11-3 9 4 7-12-16-7-11 9z" fill="#1e4a7a"/>'+face+mage+'<path d="M24 25q6-4 12 0" fill="none" stroke-width="3"/><path d="M42 58l1-15 13 6z" fill="#fffaf0" stroke-width="2"/>'],
+ ['飛脚','<path d="M19 53l-7 13h8l8-12m6 0l5 13h8l-6-15" fill="#f5cfa6"/><path d="M20 28h21l5 27H15z" fill="#1e4a7a"/><path d="M17 43h27" stroke="#fffaf0" stroke-width="4"/><path d="M4 44L56 27" stroke="#8a5a34" stroke-width="4"/><path d="M1 40h13v15H1z" fill="#e6a21e"/>'+face+mage+'<path d="M16 15q14-5 28 0" fill="none" stroke="#fffaf0" stroke-width="4"/>'],
+ ['侍','<path d="M17 42h27l5 26H12z" fill="#5b5350"/><path d="M30 46v21M22 47l-3 20M38 47l3 20" stroke-width="1.8"/><path d="M19 27h23l5 17H14z" fill="#2d6b5a"/><path d="M8 40l45 12" stroke="#231d1c" stroke-width="5"/><path d="M8 40l9 2.4" stroke="#e6a21e" stroke-width="5"/>'+face+mage],
+ ['忍者',robe('#3d4658','#c13a22')+'<path d="M42 10l14-4-6 8 8 4-15 1z" fill="#c13a22"/><circle cx="30" cy="19" r="15" fill="#3d4658"/><path d="M18 15h24v9H18z" fill="#f5cfa6"/><g stroke="none" fill="#231d1c"><circle cx="25" cy="20" r="2"/><circle cx="35" cy="20" r="2"/></g>'],
+ ['巫女','<path d="M15 16h30l3 30H12z" fill="#33231d"/>'+legs+'<path d="M20 28h21l5 17H15z" fill="#fffaf0"/><path d="M16 43h28l5 19H11z" fill="#c13a22"/><path d="M25 29l5 7 6-7" fill="none" stroke="#c13a22"/>'+face+'<path d="M15 20Q15 4 30 4t15 16q-6-9-15-9t-15 9z" fill="#33231d"/>'],
+ ['町娘',robe('#e9938a','#2d6b5a')+'<circle cx="30" cy="5" r="6" fill="#33231d"/>'+face+'<path d="M14 21Q13 5 30 5t16 16q-5-10-16-9t-16 9z" fill="#33231d"/><path d="M39 5l9-3" stroke="#e6a21e" stroke-width="4"/><circle cx="48" cy="3" r="3" fill="#c13a22"/>'],
+ ['商人',robe('#8a5a34')+'<path d="M21 42h19l2 16H19z" fill="#1e4a7a"/><circle cx="30.500" cy="50" r="4" fill="#fffaf0" stroke="none"/>'+face+mage],
+ ['お姫様','<path d="M14 16h32l5 42H9z" fill="#33231d"/><path d="M20 28h21l13 40H6z" fill="#c13a22"/><path d="M24 29l6 10 7-10" fill="#fffaf0"/><path d="M30 39v28" stroke="#e6a21e" stroke-width="4"/><g stroke="none" fill="#f3b9a8"><circle cx="18" cy="57" r="3.500"/><circle cx="42" cy="57" r="3.500"/><circle cx="22" cy="46" r="2.500"/><circle cx="40" cy="46" r="2.500"/></g>'+face+'<path d="M15 21Q14 5 30 5t15 16q-5-9-15-10-10 1-15 10z" fill="#33231d"/><path d="M19 6l3-8 5 5 3-7 3 7 5-5 3 8q-11-4-22 0z" fill="#e6a21e" stroke-width="2"/>'],
+ ['子ども','<g transform="translate(5 13) scale(.82)">'+robe('#e6a21e','#c13a22')+face+'<path d="M24 7q6-9 12 0z" fill="#33231d"/></g><path d="M49 68V38" stroke="#8a5a34"/><path d="M49 38l-9-3 4-6zM49 38l3-9 6 4zM49 38l9 3-4 6zM49 38l-3 9-6-4z" fill="#c13a22" stroke-width="2"/>']];
+})();
+const man=c=>`<svg viewBox="-2 -5 64 78" aria-hidden="true" stroke="#231d1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[c]?.[1]||ICON[0][1]}</svg>`;
+const av=x=>x.pic?`<img src="${esc(x.pic)}" alt="">`:man(x.c);
+const mam=(x,c)=>`<g transform="translate(${x} 128)"><path d="M0 0l5-6h8l5 6v27H0z" fill="${K(c)}"/><path d="M5 5h8v14H5z" fill="#fffaf0" stroke-width="1.5"/><path d="M9-6v-7" stroke="#e6a21e" stroke-width="3"/></g>`;
+const dog=(st=[])=>`<svg viewBox="0 0 236 212" role="img" aria-label="お守りを${st.length}個つけた柴犬" stroke="#33231d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 128C22 140 8 104 22 82c13-20 46-16 48 8 1 17-22 22-26 8" fill="#e2a04a"/>
+<path d="M44 194c-8-50-2-86 40-88h92c18 12 24 50 22 88z" fill="#e2a04a"/>
+<path d="M140 130c-4 32 12 52 34 56l12-50z" fill="#fff6e3" stroke="none"/>
+<path d="M52 98c-6-34 6-44 28-44s32 12 28 44z" fill="#1e4a7a"/><path d="M58 80q8-9 16 0t16 0 14 0M56 91q8-9 16 0t16 0 16 0" stroke="#9cc3e0" stroke-width="2.5" fill="none"/><path d="M80 55c-24 2-20-20 0-4 18-16 26 6 0 4z" fill="#e6a21e" stroke-width="3"/>
+<path d="M46 118q40 14 84 2" stroke="#fffaf0" stroke-width="5" fill="none"/><g stroke-width="2.5">${st.slice(-4).map((c,i)=>mam(48+i*22,c)).join('')}</g>
+<g fill="#fff6e3"><ellipse cx="66" cy="195" rx="22" ry="13"/><ellipse cx="126" cy="196" rx="22" ry="13"/><ellipse cx="182" cy="195" rx="21" ry="13"/></g>
+<path d="M100 122q52 38 106-2l-3 17q-48 32-100 2z" fill="#c13a22"/>
+<path d="M103 50C96 14 104 6 116 10s26 18 28 26zM203 50c7-36-1-44-13-40s-26 18-28 26z" fill="#e2a04a"/><path d="M110 36c-3-15 2-17 8-13s10 10 12 15zM196 36c3-15-2-17-8-13s-10 10-12 15z" fill="#eea590" stroke="none"/>
+<path d="M153 26c44 0 66 24 66 56 0 34-28 54-66 54s-66-20-66-54c0-32 22-56 66-56z" fill="#e2a04a"/>
+<path d="M89 90c20-12 38-6 46-22 8-13 28-13 36 0 8 16 26 10 46 22-4 28-30 44-64 44s-60-16-64-44z" fill="#fff6e3" stroke="none"/>
+<g stroke="none"><ellipse cx="126" cy="54" rx="7" ry="6" fill="#fff6e3"/><ellipse cx="180" cy="54" rx="7" ry="6" fill="#fff6e3"/><ellipse cx="108" cy="101" rx="13" ry="8" fill="#f3b9a8"/><ellipse cx="198" cy="101" rx="13" ry="8" fill="#f3b9a8"/><circle cx="121" cy="82" r="8.5" fill="#231d1c"/><circle cx="185" cy="82" r="8.5" fill="#231d1c"/><circle cx="124" cy="79" r="3" fill="#fff"/><circle cx="188" cy="79" r="3" fill="#fff"/><ellipse cx="153" cy="80" rx="12" ry="9" fill="#33231d"/></g>
+<path d="M153 89v10m-15 0q7 9 15 0 8 9 15 0" fill="none" stroke-width="3.5"/>
+<path d="M156 146h20v30h-20z" fill="#e2c48a" stroke-width="3"/><path d="M162 154v14m7-14v14" stroke-width="2.5"/></svg>`;
+const torii='<svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#fffaf0" stroke-width="6"><path d="M4 12q26 7 52 0M11 26h38M18 16v40M42 16v40"/></svg>';
+const PIC='<svg viewBox="0 0 300 200" role="img" aria-label="見本の写真：コートに置いたラケットとボール"><path fill="#4d8d9c" d="M0 0h300v200H0z"/><path d="M0 60h300M210 0v200" stroke="#fff" stroke-width="6"/><g transform="rotate(-28 120 120)"><path d="M108 140h24v52h-24z" fill="#33231d"/><rect x="72" y="34" width="96" height="116" rx="34" fill="#c13a22" stroke="#fffaf0" stroke-width="6"/></g><circle cx="236" cy="132" r="22" fill="#f2df4e"/><g fill="#a99a22"><circle cx="229" cy="125" r="3"/><circle cx="243" cy="126" r="3"/><circle cx="236" cy="138" r="3"/></g></svg>';
+const seed=()=>({view:'home',cur:'demo',to:'',dogs:{demo:{wish:'ピックルボールをやってみたい',days:2,owner:{n:'けんじ',p:'兵庫県',c:2},stops:[
+ {n:'みほ',p:'大阪府',c:0,m:'テニスを始めたときは、友だちの体験レッスンについて行っただけでした。'},
+ {n:'さき',p:'東京都',c:3,m:'ごめん、ピックルボールはわからん！ 詳しそうな人に回しとくね。'},
+ {n:'たく',p:'北海道',c:1,m:'最初は空振りばかり。ラケットは借りられたよ。',s:1}],
+ thanks:'みんな、ありがとう。最初はそんな感じでいいんだと思えて、気が楽になりました。'}}});
+let S=seed(),draft={},prof=null,box={own:{},done:{}};
+if(LIVE){S={view:'load',cur:'',to:'',err:'',dogs:{}};try{box=JSON.parse(localStorage.okage)||box}catch{}}
+const save=()=>{try{localStorage.okage=JSON.stringify(box)}catch{}};
+const D=()=>S.dogs[S.cur],mine=()=>LIVE?!!box.own[S.cur]:S.cur=='mine',meIn=()=>LIVE?!!box.done[S.cur]:D().stops.some(x=>x.me);
+const ended=()=>LIVE&&Date.now()>=D().end;
+const left=()=>{if(!LIVE)return D().days+'日';const h=(D().end-Date.now())/36e5;return h>24?Math.ceil(h/24)+'日':Math.max(1,Math.ceil(h))+'時間'};
+const api=async(q,post)=>{let j;try{j=await(await fetch(post?API:API+'?'+new URLSearchParams(q),post?{method:'POST',body:JSON.stringify(q)}:{})).json()}catch{throw Error('つながりませんでした。電波のよいところで、もう一度お試しください。')}if(!j.ok)throw Error(j.error);return j};
+const put=(id,d)=>{d.stops.forEach(x=>x.me=x.id==box.done[id]);S.dogs[id]=d};
+const url=()=>LIFF?`https://miniapp.line.me/${LIFF}?d=${S.cur}`:location.origin+location.pathname+'?d='+S.cur;
+const openDog=async id=>{S.view='load';render();try{put(id,(await api({a:'dog',d:id})).dog);S.cur=id;S.to='';history.replaceState(null,'',location.pathname+'?d='+id);go(ended()?'goal':'dog')}catch(x){S.err=x.message;S.retry=id;S.view='err';render()}};
+
+const board=(d,done)=>{
+ const L=[{...d.owner,k:'start'},...d.stops.map((x,i)=>({...x,k:'s',i}))];
+ if(done&&!LIVE&&!mine())L.push({n:'ゆか',p:'鹿児島県',c:6,m:'週末だけやってます。見てるだけの日もあるよ。',k:'x'});
+ L.push({k:'end'});
+ const P=L.map((_,i)=>{const r=i/3|0,c=i%3;return[60+120*(r%2?2-c:c),64+r*146]}),H=64+((L.length-1)/3|0)*146+86;
+ const ln=a=>a.map(p=>p.join()).join(' '),n=P.length;
+ return `<div class="board" style="aspect-ratio:360/${H}"><svg viewBox="0 0 360 ${H}" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><polyline points="${ln(P)}" stroke="#231d1c" stroke-width="30"/><polyline points="${ln(P)}" stroke="#fffaf0" stroke-width="24"/><polyline points="${ln(done?P:P.slice(0,-1))}" stroke="#e6a21e" stroke-width="24"/>${done?'':`<path d="M${P[n-2]}L${P[n-1]}" stroke="#c13a22" stroke-width="4" stroke-dasharray="2 12"/>`}</svg>`+
+ L.map((x,i)=>{const at=`style="left:${P[i][0]/3.6}%;top:${P[i][1]/H*100}%"`,here=i==(done?n-1:n-2)?`<span class="d">${dog()}</span>`:'';
+  if(x.k=='end')return `<button class="stop end" data-end ${at}><i>${torii}</i>${here}<b>お伊勢さん</b></button>`;
+  return `<button class="stop${x.me?' me':''}" data-stop="${x.k=='s'?x.i:x.k}" ${at}><i>${av(x)}</i>${here}<b>${x.k=='start'?'出発':i+'番目'}${x.me?'・あなた':''}<br>${esc(x.p)}<br>${esc(x.n)}さん</b></button>`}).join('')+'</div>'};
+
+const who=()=>`<div class="f"><b>旅人の姿</b><div class="icons" role="radiogroup" aria-label="旅人の姿">${prof?.pic?`<label><input type="radio" name="ic" id="icL" value="line" ${draft.pic?'checked':''}><img src="${esc(prof.pic)}" alt="">LINE</label>`:''}${ICON.map((x,i)=>`<label><input type="radio" name="ic" id="ic${i}" value="${i}" ${!draft.pic&&i==(draft.c??1)?'checked':''}>${man(i)}${x[0]}</label>`).join('')}</div></div>
+<div class="two"><div class="f"><label for="nick">ニックネーム</label><input type="text" id="nick" maxlength="20" value="${esc(draft.n)}"></div><div class="f"><label for="pref">いる場所</label><select id="pref"><option value="">選ぶ</option>${PREF.map(p=>`<option ${p==draft.p?'selected':''}>${p}</option>`).join('')}</select></div></div>`;
+const chips=(a,t)=>`<div class="chips">${a.map(x=>`<button type="button" data-fill="${t}">${x}</button>`).join('')}</div>`;
+
+const V={
+load:()=>`<section class="hero" style="min-height:70vh"><div class="sun"></div><h1>おかげ犬</h1><p>犬を呼んでいます</p>${dog()}</section>`,
+err:()=>`<div class="top"><h2>犬に会えませんでした</h2>${dog()}</div><div class="sea"></div><div class="pad"><p role="alert">${esc(S.err)}</p><button class="btn red" data-dog="${esc(S.retry)}">もう一度ためす</button><button class="btn sub" data-go="home">はじめの画面へ</button></div>`,
+home:()=>`<section class="hero"><div class="sun"></div><h1>おかげ犬</h1><p>やってみたいを、犬に預ける。</p>${dog([0,1,3])}</section><div class="sea"></div>
+<div class="pad"><p>江戸のころ、お伊勢さんへ行けない人の代わりに、犬がお参りの旅をしたと伝わります。あなたの「やってみたい」も、犬が人から人へ運びます。</p>
+<div class="stack"><button class="btn red" data-go="new">犬を出す</button>${LIVE?Object.entries(box.own).reverse().map(([k,v])=>`<button class="btn sub" data-dog="${esc(k)}">自分の犬「${esc(v.w)}」</button>`).join('')+Object.keys(box.done).reverse().map(k=>`<button class="btn sub" data-dog="${esc(k)}">運んだ犬「${esc(box.w?.[k]||'')}」</button>`).join(''):`${S.dogs.mine?'<button class="btn sub" data-own>自分の犬の様子を見る</button>':''}<button class="btn sub" data-go="dog">届いた犬を見る</button>`}</div></div>`,
+new:()=>`<div class="top"><h2>犬に、何を預けますか</h2>${dog()}</div><div class="sea"></div><form class="pad" id="fnew">
+<div class="f"><label for="wish">やってみたいこと</label><textarea id="wish" maxlength="60" placeholder="ぼんやりしたままで大丈夫です">${esc(draft.wish)}</textarea>${chips(['ピックルボールをやってみたい','小さなお店を開いてみたい','何か新しいことを始めたい'],'wish')}</div>
+${who()}<p class="err" role="alert"></p><button class="btn red">犬を送り出す</button><p class="note">3日たつと、みんなの言葉を持って帰ってきます。途中で止まっても帰ってきます。</p></form>`,
+dog:()=>{const d=D(),l=d.stops.filter(x=>!x.me).at(-1),me=meIn();return `<div class="top"><p>${mine()?'あなたの犬は、旅の途中です':me?'あなたが渡した犬は、旅の途中です':`${esc((l||d.owner).n)}さんが、あなたを思い浮かべて渡しました`}</p><h2>「${esc(d.wish)}」</h2><p>${mine()?'':esc(d.owner.n)+'さんの願い'}</p><span class="days">旅はあと${left()}</span>${dog(d.stops.map(x=>x.c))}</div><div class="sea"></div>
+<div class="pad">${me||mine()?'':`<p>江戸のころ、お伊勢さんへ行けない人の代わりに、犬がお参りの旅をしたと伝わります。この犬も、${esc(d.owner.n)}さんの願いを背負って旅をしています。</p><button class="btn red" data-go="write">ひと言そえて、次の人へ</button>`}
+<h3>ここまでの道</h3>${me||mine()?'':`<p>あなたは${d.stops.length+1}番目です。コマを押すと、犬にくれたものが見られます。</p>`}${board(d)}
+${me||mine()?'<button class="btn red" data-go="send">LINEで渡す文をもう一度見る</button>'+(LIVE?'':'<button class="btn sub" data-go="goal">3日後を見る（試作用）</button>'):''}${LIVE||mine()?'':'<p class="note">登場する人と言葉は見本です。</p>'}</div>`},
+write:()=>`<div class="top"><h2>犬に、ひと言ください</h2><p>${esc(D().owner.n)}さんの願い「${esc(D().wish)}」</p>${dog(D().stops.map(x=>x.c))}</div><div class="sea"></div><form class="pad" id="fwrite">
+<div class="f"><label for="msg">知っていること、何かを始めたときのこと</label><textarea id="msg" maxlength="140" placeholder="例：最初は友だちについて行っただけ">${esc(draft.m)}</textarea>${chips(['ごめん、わからん！ 詳しそうな人に回しとくね','応援してます。次の人へ！','私の最初の一歩は、'],'msg')}</div>
+<div class="f"><b>写真（なくても大丈夫）</b><div class="ph"><span id="pv">${draft.ph?`<img src="${draft.ph}" alt="選んだ写真">`:''}</span><label class="file btn sub">写真を選ぶ・撮る<input type="file" id="photo" accept="image/*"></label></div></div>
+${who()}<p class="err" role="alert"></p><button class="btn red">お守りを結ぶ</button><p class="note">ひと言と写真は、この犬のリンクを持つ人が見られます。</p></form>`,
+send:()=>{const d=D();return `<div class="top"><h2>${mine()?'最初の人へ':'次の人へ'}</h2><p>この願いに、自分より少し近そうな人をひとり思い浮かべてください。</p>${dog(d.stops.map(x=>x.c))}</div><div class="sea"></div><div class="pad">
+<div class="f"><label for="txt">LINEで送る文</label><textarea id="txt" style="min-height:250px">${esc(S.to||txt())}</textarea></div>
+<div class="stack"><a class="btn line" id="line" target="_blank" rel="noopener">LINEで送る</a><button class="btn sub" id="copy">文をコピー</button><button class="btn sub" data-go="dog">犬の様子を見る</button></div>${LIVE?'':'<p class="note">見本なので、犬のページのURLは入っていません。</p>'}</div>`},
+goal:()=>{const d=D();return `<div class="top" style="background:var(--red)"><p>3日間の旅が終わりました</p><h2>おかえり</h2><p>「${esc(d.wish)}」</p>${dog([...d.stops.map(x=>x.c),...(LIVE||mine()?[]:[6])])}</div><div class="sea"></div><div class="pad">
+${mine()&&!d.thanks?`<form class="f" id="fthx"><label for="thx">運んでくれた人へ、お礼をひと言</label><textarea id="thx" maxlength="140"></textarea>${chips(['みんな、ありがとう。','運んでくれて、うれしかったです。'],'thx')}<p class="err" role="alert"></p><button class="btn red">お礼を届ける</button></form>`:`<section class="thanks"><h3>${esc(d.owner.n)}さんから、みなさんへ</h3><p>${esc(d.thanks||'お礼は、まだ届いていません。')}</p>${d.after?`<h3 style="margin-top:14px">その後のこと</h3><p>${esc(d.after)}</p>`:''}</section>`}
+<h3>犬が歩いた道</h3>${board(d,1)}
+${mine()?(d.thanks&&!d.after?`<form class="f" id="faft"><label for="aft">その後のこと（書かなくても大丈夫）</label><textarea id="aft" maxlength="140" placeholder="やってみたら、いつでも書き足せます"></textarea><p class="err" role="alert"></p><button class="btn sub">書き足す</button></form>`:''):`<button class="btn red" data-go="new">自分の犬を出す</button>${LIVE?'':'<p class="note">登場する人と言葉は見本です。</p>'}`}</div>`}
+};
+const txt=()=>mine()?`やってみたいことがあって、犬を旅に出しました🐕\n\n「${D().wish}」\n\n何か知っていそうだと思って、あなたに渡します。ひと言そえて、思い浮かぶ人に回してもらえるとうれしいです。\n「わからん、次へ」だけでも、ここで止めても大丈夫です。\n\n${LIVE?url():'（ここに犬のページのURL）'}`
+:`知り合いから、願いを運ぶ犬が回ってきました🐕\n\n「${D().wish}」という人の犬です。\n\nあなたなら何か知っていそうだと思って渡します。ひと言そえて、思い浮かぶ人に回してもらえるとうれしいです。\n「わからん、次へ」だけでも、ここで止めても大丈夫です。\n\n${LIVE?url():'（ここに犬のページのURL）'}`;
+const line=()=>{const a=$('#line');if(a)a.href='https://line.me/R/share?text='+encodeURIComponent($('#txt').value)};
+const render=()=>{app.innerHTML=V[S.view]();line()};
+const go=v=>{S.view=v;if(location.hash!='#'+v)location.hash=v;render();scrollTo(0,0)};
+const show=x=>{dlg.innerHTML=`<div class="mamori" style="background:${[2,3,4].includes((+x.c||0)%8)?'#2d6b5a':K(x.c)}"><h3>${esc(x.h)}</h3><div class="t">${esc(x.m)}${x.s?PIC:''}${x.ph?(x.ph===true?'<p id="phw" class="note">写真を開いています</p>':`<img src="${x.ph}" alt="犬にくれた写真">`):''}</div><button class="btn sub" data-close>閉じる</button></div>`;dlg.showModal();if(x.ph===true)api({a:'photo',d:S.cur,s:x.id}).then(j=>{const w=$('#phw'),i=new Image;i.alt='犬にくれた写真';i.src=j.data;w?.replaceWith(i)},()=>{const w=$('#phw');if(w)w.textContent='写真を開けませんでした'})};
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(e.target==dlg)return dlg.close();if(!t)return;const a=t.dataset;
+ if('close'in a)dlg.close();
+ else if(a.dog)openDog(a.dog);
+ else if('own'in a){S.cur='mine';S.to='';go('dog')}
+ else if(a.go){if(LIVE){if(a.go=='home')history.replaceState(null,'',location.pathname)}else if(t.closest('#bar')||S.view=='home'&&a.go=='dog'){S.cur=a.go=='goal'&&mine()?'mine':'demo';S.to=''}go(a.go)}
+ else if(a.fill){const f=$('#'+a.fill);f.value=t.textContent;f.dispatchEvent(new Event('input',{bubbles:true}));f.focus()}
+ else if(a.stop){const d=D(),x=a.stop=='start'?{...d.owner,m:d.wish,h:`${d.owner.p}の${d.owner.n}さんが預けた願い`}:a.stop=='x'?{n:'ゆか',p:'鹿児島県',c:6,m:'週末だけやってます。見てるだけの日もあるよ。'}:d.stops[a.stop];show({...x,h:x.h||`${x.p}の${x.n}さんが犬にくれたもの`})}
+ else if('end'in a){const d=D(),g=S.view=='goal';show({c:0,h:'お伊勢さん',m:g?(d.thanks||'ここに、あなたのお礼が届きます。'):`あと${left()}で、犬はここに着きます。着いたら${d.owner.n}さんからのお礼が届きます。`})}
+ else if(t.id=='copy'){const ok=s=>t.textContent=s;navigator.clipboard?.writeText($('#txt').value).then(()=>ok('コピーしました'),()=>{$('#txt').select();ok('文を選びました。コピーしてください')})}
+});
+app.addEventListener('input',e=>{const k={wish:'wish',nick:'n',pref:'p',msg:'m'}[e.target.id];if(k)draft[k]=e.target.value;if(e.target.name=='ic'){const l=e.target.value=='line';draft.pic=l?prof.pic:'';if(!l)draft.c=+e.target.value}if(e.target.id=='txt'){S.to=e.target.value;line()}});
+app.addEventListener('change',async e=>{if(e.target.id!='photo'||!e.target.files[0])return;
+ try{const b=await createImageBitmap(e.target.files[0]),k=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);draft.ph=c.toDataURL('image/jpeg',.8);$('#pv').innerHTML=`<img src="${draft.ph}" alt="選んだ写真">`}
+ catch{$('.err').textContent='この写真は読み込めませんでした。別の写真を選んでください。'}});
+app.addEventListener('submit',async e=>{e.preventDefault();const F=e.target,id=F.id,er=t=>F.querySelector('.err').textContent=t,me={n:draft.n?.trim(),p:draft.p,c:draft.c??1,pic:draft.pic||''};
+ const late=id=='fthx'||id=='faft',w=id=='fnew',v=late?F.querySelector('textarea').value.trim():'';
+ if(late&&!v)return er('ひと言だけ書いてください。');
+ if(w&&!draft.wish?.trim())return er('やってみたいことを書いてください。');
+ if(id=='fwrite'&&!draft.m?.trim()&&!draft.ph)return er('ひと言か写真の、どちらかをそえてください。');
+ if(!late&&(!me.n||!me.p))return er('ニックネームと、いる場所を入れてください。');
+ const b=F.querySelector('button.red,button.sub'),old=b.textContent;
+ if(LIVE){b.disabled=true;b.textContent='犬に渡しています';er('');
+  try{
+   if(late){put(S.cur,(await api({a:'thanks',d:S.cur,key:box.own[S.cur].k,m:v},1)).dog);return go('goal')}
+   if(w){const j=await api({a:'new',wish:draft.wish,...me},1);box.own[j.d]={k:j.key,w:draft.wish.trim()};S.cur=j.d;put(j.d,j.dog);history.replaceState(null,'',location.pathname+'?d='+j.d)}
+   else{const j=await api({a:'stop',d:S.cur,m:draft.m,ph:draft.ph,...me},1);box.done[S.cur]=j.s;(box.w??={})[S.cur]=D().wish;put(S.cur,j.dog)}
+   save();
+  }catch(x){b.disabled=false;b.textContent=old;return er(x.message)}
+ }else{
+  if(late){D()[id=='fthx'?'thanks':'after']=v;return go('goal')}
+  if(w){S.dogs.mine={wish:draft.wish.trim(),days:3,owner:me,stops:[]};S.cur='mine'}
+  else D().stops.push({...me,m:draft.m?.trim()||'',ph:draft.ph,me:1});
+ }
+ draft={n:me.n,p:me.p,c:me.c,pic:me.pic};S.to='';go('send')});
+app.addEventListener('click',async e=>{const a=e.target.closest('#line');if(!a||!LIVE||!prof)return;
+ e.preventDefault();try{if(!liff.isApiAvailable('shareTargetPicker'))throw 0;const r=await liff.shareTargetPicker([{type:'text',text:$('#txt').value}],{isMultiple:false});if(r){a.textContent='渡しました。ありがとう';}}catch{location.href=a.href}});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!=S.view&&(D()||v=='home'||v=='new')){S.view=v=='write'&&meIn()?'dog':v;render();scrollTo(0,0)}});
+const start=d=>{if(d?.S){S=d.S;draft=d.draft||{}}const v=location.hash.slice(1);if(V[v])S.view=v;render()};
+const live=async()=>{$('#bar').remove();render();
+ if(LIFF)try{await new Promise((y,n)=>{const t=document.createElement('script');t.src='https://static.line-scdn.net/liff/edge/2/sdk.js';t.onload=y;t.onerror=n;document.head.append(t)});await liff.init({liffId:LIFF});if(liff.isLoggedIn()){const p=await liff.getProfile();prof={pic:p.pictureUrl||''};draft={n:p.displayName.slice(0,20),pic:prof.pic}}}catch(x){console.warn('LINE',x)}
+ const d=new URLSearchParams(location.search).get('d');if(d)openDog(d);else go(location.hash=='#new'?'new':'home')};
+if(LIVE)live();else{
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,draft}));
+hot?.ready?hot.ready(start):start(hot?.data??{});}
+}
+</script></body></html>
