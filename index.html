@@ -15,14 +15,14 @@ button,.btn{min-height:48px;cursor:pointer}
 .btn{display:block;width:100%;padding:13px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
 .btn.red{background:var(--red)}.btn.sub{background:var(--white);color:var(--ink)}.btn.line{background:#067a3d}
 #bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;padding:6px 12px;background:var(--ink);color:#fff;font-size:13px}
-#bar button{min-height:44px;padding:4px 12px;border:0;border-radius:8px;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
-#app{max-width:480px;min-height:100vh;margin:auto;background:var(--paper);overflow:hidden}
+#bar button{min-height:44px;padding:4px 7px;border:0;border-radius:8px;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
+#app{max-width:480px;min-height:100vh;margin:auto;background:var(--paper);overflow:clip}
 .pad{padding:24px 20px 32px;display:grid;gap:18px}
 .stack{display:grid;gap:10px}
 .note{font-size:14px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<nav id="bar" aria-label="試作の画面切り替え"><span>試作の画面</span><button data-go="home">はじめ</button><button data-go="dog">受け取った人</button><button data-go="goal">3日後</button></nav>
+<nav id="bar" aria-label="試作の画面切り替え"><span>見本</span><button data-go="home">はじめ</button><button data-go="dog">受け取った人</button><button data-go="pet">犬だけ</button><button data-go="goal">3日後</button></nav>
 <style>
 .hero{position:relative;background:var(--red);color:var(--paper);text-align:center;padding:26px 20px 0;overflow:hidden}
 .hero h1{font-size:52px;line-height:1.1}.hero p{position:relative;font-weight:700}
@@ -52,6 +52,48 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
 .err{color:#9c2412;font-weight:700}.err:empty{display:none}
 .thanks{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:18px}
 .thanks h3{font-size:19px;margin-bottom:6px}.thanks p{white-space:pre-wrap;overflow-wrap:anywhere}
+.dog .tl{transform-origin:58px 126px;animation:wag .9s ease-in-out infinite alternate}
+.dog .hd{transform-origin:152px 128px;animation:nod 3.6s ease-in-out infinite}
+.dog .ey{transform-origin:153px 82px;animation:blink 4.2s infinite}
+.dog .om{transform-origin:9px -10px;animation:sway 1.5s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+@keyframes nod{0%,100%{transform:rotate(-1.5deg)}50%{transform:translateY(2px) rotate(2.5deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}15%{transform:scale(1.05,.93)}45%{transform:translateY(-46px) scale(.98,1.04)}80%{transform:scale(1.04,.95)}}
+@keyframes road{to{transform:translateX(-50%)}}
+.scene{position:relative;height:min(66vh,520px);min-height:430px;background:var(--teal);overflow:hidden;border-bottom:4px solid var(--ink)}
+.scene.fin{background:var(--red)}
+.scene .sun{position:absolute;left:50%;top:104px;width:270px;height:270px;margin-left:-135px;border-radius:50%;background:var(--paper)}
+.scene .land{position:absolute;left:0;bottom:0;width:300%;height:170px}
+.walk .land{animation:road 26s linear infinite}
+.pup{position:absolute;left:50%;bottom:20px;width:min(234px,62%);translate:-50% 0;padding:0;border:0;background:none}
+.pup svg{display:block;width:100%;overflow:visible}
+.pup .big{width:114%;margin-left:-7%}.pup .tiny{width:86%;margin-left:7%}
+.walk .pup svg{animation:bob .38s ease-in-out infinite alternate}
+.walk .p1{animation:step .38s ease-in-out infinite alternate}.walk .p2{animation:step .38s ease-in-out infinite alternate-reverse}
+.pup.hop{animation:hop .62s ease-out}.pup.hop .tl{animation-duration:.14s}
+.say{position:absolute;left:20px;right:20px;top:18px;margin:auto;width:fit-content;max-width:340px;padding:10px 18px;background:var(--white);border:3px solid var(--ink);border-radius:18px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.mon{width:22px;height:22px;vertical-align:-5px;margin-right:5px}
+.tegata{position:relative;width:250px;margin:auto;padding:58px 20px 22px;text-align:center;color:var(--ink);background:repeating-linear-gradient(94deg,#e2bd7c 0 13px,#dcb572 13px 15px,#e6c486 15px 31px,#d9b06a 31px 32px);clip-path:polygon(50% 0,100% 17%,100% 100%,0 100%,0 17%)}
+.tegata i{position:absolute;left:50%;top:24px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 5px var(--red)}
+.tegata h3{font-size:30px}.tegata p{font-size:15px;font-weight:700;margin:4px 0 10px}.tegata b{display:inline-block;padding:3px 12px;border:3px solid #a82c17;border-radius:8px;color:#a82c17;font-size:15px;rotate:-5deg}
+.gift{display:grid;gap:14px;padding:18px;border:3px solid var(--ink);border-radius:14px;background:#f6d88f}
+.passed{padding:8px 14px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;text-align:center}
+.top .mon{display:inline;width:20px;height:20px;margin:0 5px 0 0}
+.purse{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--white);font-weight:700}.purse .btn{width:auto;padding:8px 18px;font-size:15px}
+.pay{padding:14px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--gold);font-weight:700}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kit button{display:grid;justify-items:center;align-content:end;gap:3px;padding:10px 4px;border:3px solid #cbb894;border-radius:12px;background:var(--white);font-size:14px;font-weight:700;line-height:1.35}
+.kit button[aria-pressed=true]{border-color:var(--ink);background:#f6d88f}.dog{overflow:visible;scale:var(--z,1);transform-origin:50% 100%}.hero .dog{scale:min(var(--z,1),1.15)}.top .dog{margin-top:calc(8px + max(0,var(--z,1) - 1)*180px)}.kit .dog{scale:1}.kit.size .dog{scale:calc(var(--z)*.72)}.top .dog.hat{margin-top:calc(16px + max(0,var(--z,1) - .9)*230px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px}.tabs button{flex:none;min-height:44px;padding:4px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--white);font-weight:700;font-size:15px}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.kit .dog{width:80%;height:84px}.kit .dog *{animation:none}.kit small{font-size:13px}.kit del{text-decoration:line-through 2.5px #d0220c;color:#6b5a4c}.kit strong{color:#b32a12;font-size:15px;white-space:nowrap}
+.kit .mon{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+.buy{position:sticky;bottom:0;margin:0 -20px -32px;padding:14px 20px 18px;background:var(--paper);border-top:3px solid var(--ink);display:grid;gap:8px}
+.hang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hang button{padding:20px 6px 12px;border:0;color:#fff;font-size:14px;font-weight:700;line-height:1.4;clip-path:polygon(20% 0,80% 0,100% 13%,100% 100%,0 100%,0 13%);overflow-wrap:anywhere}
 dialog{width:min(340px,calc(100vw - 32px));border:0;background:none;padding:0;color:var(--ink)}dialog::backdrop{background:#231d1cb8}
 .mamori{padding:26px 22px 22px;clip-path:polygon(17% 0,83% 0,100% 11%,100% 100%,0 100%,0 11%);display:grid;gap:14px;text-align:center;color:#fff}
 .mamori h3{font-size:18px}.mamori .t{background:var(--white);color:var(--ink);padding:18px 16px;border:3px solid var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
@@ -60,9 +102,10 @@ dialog{width:min(340px,calc(100vw - 32px));border:0;background:none;padding:0;co
 <main id="app"></main>
 <dialog id="dlg" aria-label="犬にくれたもの"></dialog>
 <script>
-// ▼ 設定はこの2つだけ。空のままだと、見本の画面になります。
+// ▼ 設定。APIが空のままだと、見本の画面になります。
 const API  = 'https://script.google.com/macros/s/AKfycbzvzFz0Dkx_2zwFrTp8kEz35zqeLPcjayFWC6Lmry1xS_mrpCNH7ZbT00XlbNr-BjSb/exec';  // Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）
 const LIFF = '';  // LINEミニアプリの本番用LIFF ID（なくてもリンクで回せます）
+const TEGATA = true;  // 検証中の無料手形。検証が終わったら true を false に変える
 // ▲
 {
 const LIVE=!!API;
@@ -91,21 +134,135 @@ const ICON=(()=>{
 })();
 const man=c=>`<svg viewBox="-2 -5 64 78" aria-hidden="true" stroke="#231d1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[c]?.[1]||ICON[0][1]}</svg>`;
 const av=x=>x.pic?`<img src="${esc(x.pic)}" alt="">`:man(x.c);
-const mam=(x,c)=>`<g transform="translate(${x} 128)"><path d="M0 0l5-6h8l5 6v27H0z" fill="${K(c)}"/><path d="M5 5h8v14H5z" fill="#fffaf0" stroke-width="1.5"/><path d="M9-6v-7" stroke="#e6a21e" stroke-width="3"/></g>`;
-const dog=(st=[])=>`<svg viewBox="0 0 236 212" role="img" aria-label="お守りを${st.length}個つけた柴犬" stroke="#33231d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<path d="M60 128C22 140 8 104 22 82c13-20 46-16 48 8 1 17-22 22-26 8" fill="#e2a04a"/>
-<path d="M44 194c-8-50-2-86 40-88h92c18 12 24 50 22 88z" fill="#e2a04a"/>
-<path d="M140 130c-4 32 12 52 34 56l12-50z" fill="#fff6e3" stroke="none"/>
-<path d="M52 98c-6-34 6-44 28-44s32 12 28 44z" fill="#1e4a7a"/><path d="M58 80q8-9 16 0t16 0 14 0M56 91q8-9 16 0t16 0 16 0" stroke="#9cc3e0" stroke-width="2.5" fill="none"/><path d="M80 55c-24 2-20-20 0-4 18-16 26 6 0 4z" fill="#e6a21e" stroke-width="3"/>
-<path d="M46 118q40 14 84 2" stroke="#fffaf0" stroke-width="5" fill="none"/><g stroke-width="2.5">${st.slice(-4).map((c,i)=>mam(48+i*22,c)).join('')}</g>
-<g fill="#fff6e3"><ellipse cx="66" cy="195" rx="22" ry="13"/><ellipse cx="126" cy="196" rx="22" ry="13"/><ellipse cx="182" cy="195" rx="21" ry="13"/></g>
-<path d="M100 122q52 38 106-2l-3 17q-48 32-100 2z" fill="#c13a22"/>
-<path d="M103 50C96 14 104 6 116 10s26 18 28 26zM203 50c7-36-1-44-13-40s-26 18-28 26z" fill="#e2a04a"/><path d="M110 36c-3-15 2-17 8-13s10 10 12 15zM196 36c3-15-2-17-8-13s-10 10-12 15z" fill="#eea590" stroke="none"/>
-<path d="M153 26c44 0 66 24 66 56 0 34-28 54-66 54s-66-20-66-54c0-32 22-56 66-56z" fill="#e2a04a"/>
-<path d="M89 90c20-12 38-6 46-22 8-13 28-13 36 0 8 16 26 10 46 22-4 28-30 44-64 44s-60-16-64-44z" fill="#fff6e3" stroke="none"/>
-<g stroke="none"><ellipse cx="126" cy="54" rx="7" ry="6" fill="#fff6e3"/><ellipse cx="180" cy="54" rx="7" ry="6" fill="#fff6e3"/><ellipse cx="108" cy="101" rx="13" ry="8" fill="#f3b9a8"/><ellipse cx="198" cy="101" rx="13" ry="8" fill="#f3b9a8"/><circle cx="121" cy="82" r="8.5" fill="#231d1c"/><circle cx="185" cy="82" r="8.5" fill="#231d1c"/><circle cx="124" cy="79" r="3" fill="#fff"/><circle cx="188" cy="79" r="3" fill="#fff"/><ellipse cx="153" cy="80" rx="12" ry="9" fill="#33231d"/></g>
-<path d="M153 89v10m-15 0q7 9 15 0 8 9 15 0" fill="none" stroke-width="3.5"/>
-<path d="M156 146h20v30h-20z" fill="#e2c48a" stroke-width="3"/><path d="M162 154v14m7-14v14" stroke-width="2.5"/></svg>`;
+const mam=(x,c)=>`<g transform="translate(${x} 128)"><g class="om"><path d="M0 0l5-6h8l5 6v27H0z" fill="${K(c)}"/><path d="M5 5h8v14H5z" fill="#fffaf0" stroke-width="1.5"/><path d="M9-6v-7" stroke="#e6a21e" stroke-width="3"/></g></g>`;
+const BREED=[
+{n:'柴犬',y:0,c:'#e2a04a',s:'#cf8a35'},
+{n:'黒柴',y:10,c:'#4a3f3b',s:'#372e2b',brow:'#e2a04a',ring:'#8d7a70'},
+{n:'しろ',y:10,c:'#fffdf6',s:'#eadfca',brow:'#f3e7d0',m:'#fffdf6'},
+{n:'ビーグル',y:15,t:'beagle',c:'#c07a3c',s:'#a8642b',b:'#fffaf0',bs:'#eadfca'},
+{n:'ポメラニアン',y:20,t:'pom',c:'#f0ae66',s:'#dc8840',m:'#fff1da'},
+{n:'トイプードル',y:20,t:'poodle',c:'#b87a48',s:'#9c6136',m:'#d9a878'},
+{n:'チワワ',y:15,t:'chi',c:'#dba86c',s:'#c68f50',m:'#fff6e3'},
+{n:'ゴールデン',y:25,t:'gold',c:'#ecbd70',s:'#d49c49',m:'#f9e3b8',big:1},
+{n:'ハスキー',y:25,t:'husky',c:'#717f90',s:'#586575',m:'#fffdf8',big:1},
+{n:'バーニーズ',y:25,t:'bern',c:'#3f3633',s:'#2d2624',m:'#fffaf0',ring:'#7d6a61',big:1}];
+const HAT=[{n:'なし',y:0,g:''},
+{n:'花',y:5,g:'<g transform="translate(200 28)" stroke-width="2.5"><g fill="#e9938a"><circle cx="0" cy="-9" r="7.500"/><circle cx="9" cy="-2" r="7.500"/><circle cx="6" cy="8" r="7.500"/><circle cx="-6" cy="8" r="7.500"/><circle cx="-9" cy="-2" r="7.500"/></g><circle r="5" fill="#e6a21e"/></g>'},
+{n:'旅の笠',y:10,g:'<path d="M80 40Q152-62 226 40 152 60 80 40z" fill="#e2c48a"/><path d="M112 27q40-22 82 0M130 5q22-10 45 0" fill="none" stroke-width="2.5"/>'},
+{n:'ちょんまげ',y:10,g:'<path d="M112 34q40-22 82 0-14-18-41-18t-41 18z" fill="#231d1c"/><path d="M144 24l-3-32q12-10 26 0l-6 32z" fill="#231d1c"/><path d="M145 8h17" stroke="#fffaf0" stroke-width="5"/>'},
+{n:'兜',y:30,g:'<path d="M98 42Q100-14 153-14t55 56q-55-16-110 0z" fill="#1e4a7a"/><path d="M98 42q55-20 110 0l12 14q-67-26-134 0z" fill="#33231d"/><path d="M148 22C118 12 112-10 116-26c8 20 22 26 37 28 15-2 29-8 37-28 4 16-2 38-32 48z" fill="#e6a21e"/><circle cx="153" cy="20" r="7" fill="#c13a22"/>'}];
+const SCARF=[{n:'赤の首巻き',y:0,c:'#c13a22'},{n:'藍の首巻き',y:5,c:'#1e4a7a'},{n:'唐草の首巻き',y:5,c:'#2d6b5a',k:1},{n:'金の首巻き',y:15,c:'#e6a21e'}];
+HAT.push({n:'ねじり鉢巻',y:5,g:'<path d="M94 50Q153 18 212 50l-2 14Q153 34 96 64z" fill="#fffaf0"/><path d="M108 44l8 12M126 37l7 12M145 34l5 11M164 34l4 11M183 38l1 12M199 44l-3 11" stroke="#1e4a7a" stroke-width="4"/><path d="M210 56l20-12-4 14 10 8-16 2-10-4z" fill="#fffaf0"/>'},
+{n:'きつねの面',y:20,g:'<g transform="translate(100 40) rotate(-24)"><path d="M-26-8L-23-36-8-23H8L23-36 26-8Q24 14 0 28-24 14-26-8z" fill="#fffdf6"/><path d="M-20-29l1 13 8-6zM20-29l-1 13-8-6z" fill="#c13a22" stroke="none"/><path d="M-17-2q6-6 12 0M5-2q6-6 12 0" fill="none" stroke-width="3.500"/><path d="M-4 14h8l-4 6z" fill="#231d1c"/><path d="M0-18v10M-21 6l9 1M-19 12l8-1M21 6l-9 1M19 12l-8-1" stroke="#c13a22" stroke-width="3"/></g>'});
+// 首もとの曲線に沿った点
+const arc=(p,t)=>{const [x0,y0,cx,cy,x1,y1]=p?[86,130,153,180,220,130]:[101,127,153,167,205,126],q=1-t;return[q*q*x0+2*q*t*cx+t*t*x1,q*q*y0+2*q*t*cy+t*t*y1]};
+const line2=p=>p?'M86 130Q153 180 220 130':'M101 127Q153 167 205 126';
+const belt=c=>p=>`<path d="${line2(p)}" fill="none" stroke="#33231d" stroke-width="19"/><path d="${line2(p)}" fill="none" stroke="${c}" stroke-width="11"/>${[.1,.22,.34,.66,.78,.9].map(t=>{const[x,y]=arc(p,t);return`<circle cx="${x}" cy="${y}" r="3" fill="#f2cf63" stroke="none"/>`}).join('')}`;
+SCARF.push({n:'赤い首輪',y:10,g:belt('#c13a22')},{n:'黒い首輪',y:10,g:belt('#4a4240')},
+{n:'しめ縄',y:15,g:p=>`<path d="${line2(p)}" fill="none" stroke="#33231d" stroke-width="22"/><path d="${line2(p)}" fill="none" stroke="#ecd9a2" stroke-width="14"/>${[...Array(12)].map((_,i)=>{const[x,y]=arc(p,(i+.7)/12.4);return`<path d="M${x-4} ${y+6}q1-8 8-12" fill="none" stroke="#b08a45" stroke-width="2.500"/>`}).join('')}${[.2,.8].map(t=>{const[x,y]=arc(p,t);return`<path d="M${x-5} ${y+6}h10v9h5v10h5l-8 13v-10h-6v-10h-6z" fill="#fff" stroke-width="2.500"/>`}).join('')}`},
+{n:'数珠',y:10,g:p=>[...Array(13)].map((_,i)=>{const[x,y]=arc(p,.02+i*.08);return`<circle cx="${x}" cy="${y}" r="7" fill="${i%4==2?'#2d6b5a':'#8a4c2e'}" stroke-width="3"/><circle cx="${x-2}" cy="${y-2}" r="1.800" fill="#fff" stroke="none" opacity=".7"/>`}).join('')});
+const furo=(c,pat,tie)=>`<path d="M48 100C40 64 54 54 80 54s36 12 30 46q-30 6-62 0z" fill="${c}"/>${pat}<path d="M78 55C62 60 50 48 58 41c7-6 17 4 20 12 4-9 15-18 22-11 7 8-6 18-22 13z" fill="${tie}" stroke-width="3.500"/><circle cx="78" cy="54" r="4.500" fill="${tie}" stroke-width="3"/>`;
+const PACK=[{n:'藍の風呂敷',y:0,g:u=>furo('#1e4a7a',`<path d="M48 100C40 64 54 54 80 54s36 12 30 46q-30 6-62 0z" fill="url(#${u}s)"/>`,'#e6a21e')},
+{n:'なし',y:0,g:()=>''},
+{n:'唐草の風呂敷',y:5,g:()=>furo('#2d6b5a','<path d="M56 74q0-8 7-8 6 0 6 6 0 4-4 4-3 0-3-3M78 72q0-8 7-8 6 0 6 6 0 4-4 4-3 0-3-3M66 92q0-8 7-8 6 0 6 6 0 4-4 4-3 0-3-3M89 91q0-8 7-8 6 0 6 6 0 4-4 4-3 0-3-3" fill="none" stroke="#fffaf0" stroke-width="2.500"/>','#2d6b5a')},
+{n:'市松の風呂敷',y:5,g:u=>furo('#fffaf0',`<path d="M49 96v-12h11v12zM60 84V72h11v12zM71 96V84h11v12zM71 72V60h11v12zM82 84V72h11v12zM93 96V84h11v12zM93 72V63l8 9zM52 72v-3l8-8v11z" fill="#c13a22" stroke="none"/>`,'#c13a22')},
+{n:'米俵',y:10,g:()=>'<path d="M50 60h54q10 20 0 42H50z" fill="#ecd08c"/><ellipse cx="52" cy="81" rx="10" ry="21" fill="#dcb765"/><path d="M48 74q5 6 0 14M55 72q4 8 0 18" fill="none" stroke="#a97f36" stroke-width="2"/><path d="M70 61q6 20 0 40M88 61q6 20 0 40" fill="none" stroke="#8a5a34" stroke-width="5"/><path d="M76 68h8M78 80h7M76 92h8M95 72h7M96 86h7" stroke="#b98f45" stroke-width="2.500"/>'},
+{n:'千両箱',y:25,g:()=>'<g fill="#f2c53d" stroke-width="3"><ellipse cx="64" cy="57" rx="11" ry="7"/><ellipse cx="90" cy="56" rx="11" ry="7"/><ellipse cx="77" cy="51" rx="11" ry="7"/></g><path d="M44 60h68v43H44z" fill="#a8683a"/><path d="M52 60v43M104 60v43" stroke-width="9"/><path d="M44 74h68" stroke-width="3"/><path d="M70 70h16v13H70z" fill="#e6a21e" stroke-width="3"/><circle cx="78" cy="76" r="2.500" fill="#33231d" stroke="none"/>'}];
+// 服は体の形で切り抜く。h は裾の高さ、t は背の高さ
+const hem=(h,k=0)=>`M10 40H210V${h-6+k}Q110 ${h+14+k} 10 ${h-2+k}z`;
+const WEAR=[{n:'なし',y:0},
+{n:'はっぴ',y:15,g:(h,t)=>`<path d="${hem(h)}" fill="#1e4a7a"/><path d="M10 ${h-11}Q110 ${h+5} 210 ${h-15}" fill="none" stroke="#fffaf0" stroke-width="5"/><path d="M10 ${h-1}Q110 ${h+15} 210 ${h-5}" fill="none" stroke="#33231d"/><circle cx="72" cy="${t+26}" r="15" fill="#fffaf0" stroke="none"/><path d="M72 ${t+15}l8 11-8 11-8-11z" fill="#c13a22" stroke="none"/><path d="M136 40v${h-30}M146 40v${h-30}" stroke="#c13a22" stroke-width="10"/>`},
+{n:'だんだら羽織',y:20,g:(h,t)=>`<path d="${hem(h)}" fill="#74b7cf"/><path d="M10 ${h+16}V${h-12}l11 -14 13 18 13-18 13 18 13-18 13 18 13-18 13 18 13-18 13 18 13-18 13 18 13-18 13 18 13-18V${h+16}z" fill="#fffdf6" stroke="none"/><path d="M10 ${h-1}Q110 ${h+15} 210 ${h-5}" fill="none" stroke="#33231d"/><path d="M140 40v${h-30}" stroke="#fffdf6" stroke-width="8"/>`},
+{n:'花の着物',y:20,g:(h,t)=>`<path d="${hem(h)}" fill="#d9574a"/><g stroke="none">${[[52,t+14],[78,t+30],[104,t+10],[60,t+48],[98,t+50],[124,t+34]].map(([x,y],i)=>`<g fill="${i%2?'#fff1da':'#f6c1b8'}">${[0,72,144,216,288].map(d=>`<circle cx="${(x+6*Math.sin(d/57.3)).toFixed(1)}" cy="${(y-6*Math.cos(d/57.3)).toFixed(1)}" r="4.500"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="2.500" fill="#e6a21e"/>`).join('')}</g><path d="M10 ${h-4}Q110 ${h+12} 210 ${h-8}" fill="none" stroke="#e6a21e" stroke-width="7"/><path d="M10 ${h}Q110 ${h+16} 210 ${h-4}" fill="none" stroke="#33231d"/>`},
+{n:'忍び装束',y:15,g:(h,t)=>`<path d="${hem(h)}" fill="#3d4658"/><path d="M118 40v${h-20}M10 ${t+22}q90 26 200 0" stroke="#2b3242" stroke-width="5" fill="none"/><path d="M10 ${h-22}Q110 ${h-6} 210 ${h-26}" fill="none" stroke="#c13a22" stroke-width="8"/><path d="M10 ${h}Q110 ${h+16} 210 ${h-4}" fill="none" stroke="#33231d"/>`}];
+const EY={shiba:[31,83,14],pom:[20,81,13],poodle:[25,80,14],beagle:[29,80,14],chi:[30,82,17],gold:[28,78,14],husky:[28,80,14],bern:[28,79,14]};
+const two=(e,g)=>g(153-e[0],e[1],e[2])+g(153+e[0],e[1],e[2])+`<path d="M${153-e[0]+e[2]} ${e[1]-2}q${e[0]-e[2]} -8 ${2*(e[0]-e[2])} 0" fill="none" stroke-width="3.500"/>`;
+const FACE=[{n:'なし',y:0,g:()=>''},
+{n:'丸めがね',y:10,g:e=>two(e,(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".22" stroke="#8a5a34" stroke-width="4"/>`)},
+{n:'黒めがね',y:15,g:e=>two(e,(x,y,r)=>`<path d="M${x-r} ${y-r*.7}h${2*r}v${r*.7}q0 ${r} -${r} ${r}t-${r} -${r}z" fill="#231d1c"/><path d="M${x-r*.5} ${y-r*.3}l${r*.5} ${r*.7}" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>`)},
+{n:'眼帯',y:10,g:e=>`<path d="M96 ${e[1]-32}L${153+e[0]} ${e[1]}l${58-e[0]} 8" fill="none" stroke="#231d1c" stroke-width="4"/><path d="M${153+e[0]-e[2]} ${e[1]-8}q${e[2]} -10 ${2*e[2]} 0 2 16-${e[2]} 24-${e[2]}-8-${e[2]}-24z" fill="#231d1c"/><path d="M${153+e[0]-5} ${e[1]-5}h10" stroke="#e6a21e" stroke-width="3"/>`}];
+const ring='<path d="M145 150q9-9 18 0" fill="none" stroke="#c13a22" stroke-width="3"/>';
+const CHARM=[{n:'木札',y:0,g:ring+'<path d="M144 151h20v29h-20z" fill="#e2c48a" stroke-width="3"/><path d="M150 158v15m8-15v15" stroke-width="2.500"/>'},
+{n:'鈴',y:5,g:ring+'<circle cx="154" cy="164" r="13" fill="#f0bd3a" stroke-width="3.500"/><path d="M141 162q13 6 26 0" fill="none" stroke-width="3"/><path d="M154 168v8" stroke-width="3.500"/><circle cx="154" cy="168" r="2.500" fill="#33231d" stroke="none"/><path d="M146 157q2-3 5-4" fill="none" stroke="#fff" stroke-width="2.500"/>'},
+{n:'ひょうたん',y:10,g:ring+'<path d="M154 150c5 0 6 4 5 7 5 3 5 9 2 12 6 3 7 9 5 13-3 6-21 6-24 0-2-4-1-10 5-13-3-3-3-9 2-12-1-3 0-7 5-7z" fill="#d98b3a" stroke-width="3"/><path d="M148 169h12" stroke="#c13a22" stroke-width="4"/><path d="M147 178q-1-3 1-5" fill="none" stroke="#fff" stroke-width="2.500"/>'},
+{n:'提灯',y:10,g:ring+'<path d="M147 150h14v5h-14zM147 182h14v5h-14z" fill="#33231d" stroke-width="2"/><path d="M144 155h20q8 13 0 27h-20q-8-14 0-27z" fill="#fff1c9" stroke-width="3"/><path d="M141 162h26M140 169h28M141 176h26" stroke="#d8b878" stroke-width="1.800"/><circle cx="154" cy="169" r="6" fill="#c13a22" stroke="none"/>'},
+{n:'小判',y:15,g:ring+'<ellipse cx="154" cy="167" rx="12" ry="17" fill="#f2c53d" stroke-width="3.500"/><path d="M148 157h12M147 163h14M147 170h14M148 176h12" stroke="#c08e1c" stroke-width="2.500"/><path d="M151 166h6v4h-6z" fill="#c08e1c" stroke="none"/>'}];
+const SIZE=[{n:'ふつう',y:0,z:1},{n:'豆',y:5,z:.7},{n:'大',y:10,z:1.2},{n:'特大',y:20,z:1.4}];
+const KIT=[BREED,HAT,SCARF,PACK,WEAR,FACE,CHARM,SIZE],KN=['犬','かぶりもの','首もと','荷物','服','顔','さげもの','大きさ'];
+const okLook=t=>{const a=String(t??'').split('').map(Number);return KIT.map((K,i)=>K[a[i]]?a[i]:0)};
+const look=()=>['home','new','shop'].includes(S.view)||!D()?box.look:D().look||okLook('');
+let uid=0;
+const pt=(cx,cy,rx,ry,t,k=1)=>(cx+rx*k*Math.cos(t)).toFixed(1)+' '+(cy+ry*k*Math.sin(t)).toFixed(1);
+// 毛先が下へ流れる、ふさふさの輪郭
+const fur=(cx,cy,rx,ry,n,d=.14)=>{let p='M'+pt(cx,cy,rx,ry,-Math.PI/2);const w=Math.PI*2/n;for(let i=0;i<n;i++){const a=-Math.PI/2+i*w,r=Math.cos(a+w/2)>0,k=1+d*(i%2?1:.72);
+ p+=r?`Q${pt(cx,cy,rx,ry,a+w*.45,k)} ${pt(cx,cy,rx,ry,a+w*.98,k)}Q${pt(cx,cy,rx,ry,a+w*.92,1+d*.25)} ${pt(cx,cy,rx,ry,a+w)}`:`Q${pt(cx,cy,rx,ry,a+w*.08,1+d*.25)} ${pt(cx,cy,rx,ry,a+w*.02,k)}Q${pt(cx,cy,rx,ry,a+w*.55,k)} ${pt(cx,cy,rx,ry,a+w)}`}return p+'z'};
+// くるくるの巻き毛
+const curl=(cx,cy,rx,ry,n)=>{let p='M'+pt(cx,cy,rx,ry,0);for(let i=1;i<=n;i++){const t=i/n*Math.PI*2,q=2.5*(i%3?1:1.18);p+=`A${(rx*q/n*1.25).toFixed(1)} ${(ry*q/n*1.25).toFixed(1)} 0 0 1 ${pt(cx,cy,rx,ry,t)}`}return p+'z'};
+const curls=(a,c)=>`<path d="${a.map(([x,y,r=5])=>`M${x-r} ${y}a${r} ${r} 0 1 1 ${r} ${r}`).join('')}" fill="none" stroke="${c}" stroke-width="3"/>`;
+const mir=h=>h+`<g transform="matrix(-1 0 0 1 306 0)">${h}</g>`;
+const eyes=(dx,y,r=8.5,o={})=>[-dx,dx].map(d=>`<ellipse cx="${153+d}" cy="${y}" rx="${r}" ry="${r*1.1}" fill="${o.iris||'#231d1c'}" stroke="${o.ring||(o.iris?'#231d1c':'none')}" stroke-width="2.500"/>${o.iris?`<circle cx="${153+d}" cy="${y}" r="${r*.5}" fill="#231d1c"/>`:''}<circle cx="${153+d+r*.32}" cy="${y-r*.38}" r="${r*.36}" fill="#fff"/><circle cx="${153+d-r*.35}" cy="${y+r*.45}" r="${r*.17}" fill="#fff"/>`).join('');
+const nose=(y,w=12)=>`<path d="M${153-w} ${y-3}q0-7 ${w} -7t${w} 7q0 8-${w} 12-${w}-4-${w}-12z" fill="#33231d"/><ellipse cx="${153-w*.3}" cy="${y-5}" rx="${w*.32}" ry="2" fill="#8d7a70"/>`;
+const mouth=(y,tongue)=>(tongue?`<path d="M141 ${y+5}q12 7 24 0 1 21-12 21t-12-21z" fill="#7a2f2a" stroke-width="3"/><path d="M145 ${y+15}q8-6 16 0-1 10-8 10t-8-10z" fill="#ee8f8a" stroke="none"/>`:'')+`<path d="M153 ${y-7}v7m-16-1q6 10 16 1 10 9 16-1" fill="none" stroke-width="3.500"/>`;
+const blush=(dx,y)=>`<ellipse cx="${153-dx}" cy="${y}" rx="12" ry="7.500" fill="#f3b0a0" opacity=".85"/><ellipse cx="${153+dx}" cy="${y}" rx="12" ry="7.500" fill="#f3b0a0" opacity=".85"/>`;
+const N='stroke="none"';
+const HEAD={
+ shiba:B=>{const M=B.m||'#fff6e3';return mir(`<path d="M103 52C95 14 103 5 116 10c14 5 26 18 30 28z" fill="${B.c}"/><path d="M111 38c-3-17 2-19 8-15s11 11 13 16z" fill="#eea590" ${N}/>`)+
+ `<path d="M153 25c44 0 67 25 67 58 0 34-29 53-67 53s-67-19-67-53c0-33 23-58 67-58z" fill="${B.c}"/><g ${N}><path d="M89 94c10-14 28-9 40-15 7-4 8-16 24-16s17 12 24 16c12 6 30 1 40 15-5 26-31 40-64 40s-59-14-64-40z" fill="${M}"/>${mir(`<ellipse cx="126" cy="53" rx="7.500" ry="6" fill="${B.brow||'#fff6e3'}" transform="rotate(-12 126 53)"/>`)}${blush(43,103)}<g class="ey">${eyes(31,83,8.5,{ring:B.ring})}</g></g>${nose(83)}${mouth(100)}`},
+ poodle:B=>`<path d="M153 44c34 0 50 20 50 46 0 28-22 46-50 46s-50-18-50-46c0-26 16-46 50-46z" fill="${B.c}"/><g ${N}><path d="M121 106c0-18 14-25 32-25s32 7 32 25c0 17-13 27-32 27s-32-10-32-27z" fill="${B.m}"/>${blush(37,101)}<g class="ey">${eyes(25,80,8.5)}</g></g>${nose(92,11)}${mouth(109)}`+
+ mir(`<path d="${curl(91,88,19,35,11)}" fill="${B.s}"/>${curls([[92,66],[84,84],[98,92],[88,108]],'#7d4a26')}`)+`<path d="${curl(153,36,46,27,13)}" fill="${B.c}"/>${curls([[126,38],[146,26],[162,42],[180,32],[142,48,4]],B.s)}`,
+ beagle:B=>`<path d="M153 27c40 0 60 23 60 55 0 34-25 54-60 54s-60-20-60-54c0-32 20-55 60-55z" fill="${B.c}"/><g ${N}><path d="M153 29c-9 0-12 14-10 32 1 12-6 18-17 23-14 7-20 16-17 27 5 14 23 23 44 23s39-9 44-23c3-11-3-20-17-27-11-5-18-11-17-23 2-18-1-32-10-32z" fill="${B.b}"/>${blush(41,105)}<g class="ey">${eyes(29,80,9)}</g></g>${nose(88,13)}${mouth(106)}`+
+ mir(`<path d="M112 34C84 26 66 58 70 104c2 20 24 22 30 4 5-16 0-40 14-60 6-8 6-12-2-14z" fill="#8a4c22"/><path d="M80 98q2-26 14-44" fill="none" stroke="#a9683a" stroke-width="4"/>`),
+ chi:B=>mir(`<path d="M108 66C76 58 58 26 62 6c1-8 9-8 15-5 24 11 46 30 56 46z" fill="${B.c}"/><path d="M106 54C86 46 74 28 73 14c16 8 34 22 44 34z" fill="#eea590" ${N}/>`)+
+ `<path d="M153 28c36 0 56 22 56 54 0 34-24 53-56 53s-56-19-56-53c0-32 20-54 56-54z" fill="${B.c}"/><g ${N}><path d="M153 30c-6 0-8 14-7 28 1 14-8 24-19 30-12 7-14 16-9 26 7 12 19 19 35 19s28-7 35-19c5-10 3-19-9-26-11-6-20-16-19-30 1-14-1-28-7-28z" fill="${B.m}"/>${blush(42,108)}<g class="ey">${eyes(30,82,12.5)}</g></g>${nose(96,8)}${mouth(110)}`,
+ gold:B=>`<path d="M153 26c40 0 59 23 60 55 1 34-24 56-60 56s-61-22-60-56c1-32 20-55 60-55z" fill="${B.c}"/><g ${N}><path d="M116 106c0-14 14-19 24-24 6-3 7-10 13-10s7 7 13 10c10 5 24 10 24 24 0 18-16 28-37 28s-37-10-37-28z" fill="${B.m}"/>${mir(`<path d="M122 56q8-7 16-2-7 1-15 7z" fill="${B.m}"/>`)}${blush(43,99)}<g class="ey">${eyes(28,78,8.5)}</g></g>${nose(87,14)}${mouth(103,1)}`+
+ mir(`<path d="M114 34C92 30 76 46 74 78c-1 18-8 26-3 34 5-1 7-3 9-5 0 5 1 8 4 11 9-6 17-20 19-38 2-16 6-24 14-32 6-7 4-13-3-14z" fill="${B.s}"/><path d="M84 96q4-24 16-42" fill="none" stroke="${B.c}" stroke-width="4"/>`),
+ husky:B=>mir(`<path d="M106 54C98 16 104-2 114 2c13 7 28 24 34 38z" fill="${B.c}"/><path d="M113 38c-3-18 1-25 6-21s11 13 14 21z" fill="#fffdf8" ${N}/>`)+
+ `<path d="M153 26c40 0 62 23 64 52 1 14-6 20-3 30-7 0-10 2-13 7-11 14-28 21-48 21s-37-7-48-21c-3-5-6-7-13-7 3-10-4-16-3-30 2-29 24-52 64-52z" fill="${B.c}"/><g ${N}><path d="M153 78c-2-14-6-28-18-32-13-3-25 5-28 18-2 9-9 12-10 24 0 10 5 14 8 20 10 16 27 25 48 25s38-9 48-25c3-6 8-10 8-20-1-12-8-15-10-24-3-13-15-21-28-18-12 4-16 18-18 32z" fill="${B.m}"/><path d="M153 38v30" stroke="${B.m}" stroke-width="5" stroke-linecap="round"/>${blush(43,103)}<g class="ey">${eyes(28,80,9,{iris:'#7cc6ec'})}</g></g><path d="M112 63q10-9 20-2M194 63q-10-9-20-2" fill="none" stroke="${B.s}" stroke-width="4"/>${nose(90,12)}${mouth(107)}`,
+ bern:B=>`<path d="M153 26c42 0 62 23 62 55 0 34-26 56-62 56S91 115 91 81c0-32 20-55 62-55z" fill="${B.c}"/><g ${N}>${mir(`<path d="M96 96c4 20 20 34 42 38l-6-40c-10-10-28-12-36 2z" fill="#c8743a"/><ellipse cx="125" cy="58" rx="8" ry="5.500" fill="#d8843f" transform="rotate(-16 125 58)"/>`)}<path d="M153 28c-8 0-9 16-8 32 1 12-5 18-14 24-11 7-16 14-15 24 2 16 17 26 37 26s35-10 37-26c1-10-4-17-15-24-9-6-15-12-14-24 1-16 0-32-8-32z" fill="${B.m}"/><g class="ey">${eyes(28,79,9,{ring:B.ring})}</g></g>${nose(90,14)}${mouth(107,1)}`+
+ mir(`<path d="M112 36C88 30 70 48 70 80c0 14-3 22 3 30 10 6 24-6 28-26 3-16 6-24 14-32 6-7 5-14-3-16z" fill="${B.s}"/><path d="M80 92q3-20 15-36" fill="none" stroke="#5d504b" stroke-width="4"/>`)};
+const TAIL={
+ shiba:B=>`<path d="M62 130C24 142 6 106 20 82c14-21 48-17 50 8 1 18-23 23-27 8" fill="${B.c}"/><path d="M30 86c6-10 20-12 26-4" fill="none" stroke="${B.m||'#fff6e3'}" stroke-width="8"/>`,
+ poodle:B=>`<path d="M58 132Q44 116 42 96" fill="none" stroke="#33231d" stroke-width="15"/><path d="M58 132Q44 116 42 96" fill="none" stroke="${B.c}" stroke-width="8"/><path d="${curl(38,82,20,20,9)}" fill="${B.c}"/>${curls([[38,76],[30,90],[48,90]],B.s)}`,
+ beagle:B=>`<path d="M62 138C36 128 26 96 34 70c3-8 13-6 13 2-1 22 8 36 28 44z" fill="${B.c}"/><path d="M34 70c3-8 13-6 13 2l-1 13-14 1z" fill="#fffaf0"/>`,
+ chi:B=>`<path d="M74 146C44 140 34 112 46 88c5-8 14-4 11 4-6 18 4 32 24 36z" fill="${B.c}"/>`,
+ gold:B=>`<path d="M66 96C46 94 32 80 24 60 20 50 7 52 7 64c0 8 1 13 3 18l-6 3c3 10 9 17 16 21l-4 6c8 8 18 10 26 10l-1 6c9 3 17 1 23-4z" fill="${B.c}"/><path d="M20 74q10 26 34 36" fill="none" stroke="${B.s}" stroke-width="3.500"/>`,
+ husky:B=>`<path d="M62 128C24 134 4 104 16 78c5-10 14-15 25-15 0 5 2 7 7 8 12 4 18 16 14 28-5 11-20 10-20-1" fill="${B.c}"/><path d="M16 78c5-10 14-15 25-15 0 5 2 7 7 8-9 0-18 6-20 16-5-1-9-4-12-9z" fill="#fffdf8"/>`,
+ bern:B=>`<path d="M66 96C46 94 32 80 24 60 20 50 7 52 7 64c0 8 1 13 3 18l-6 3c3 10 9 17 16 21l-4 6c8 8 18 10 26 10l-1 6c9 3 17 1 23-4z" fill="${B.c}"/><path d="M24 60C20 50 7 52 7 64c0 8 1 13 3 18l8 2 5-7 7-4c-2-4-4-8-6-13z" fill="#fffaf0"/>`};
+// ポメラニアン：丸い襟毛の真ん中に小さな顔、背中に広がる白いしっぽ、細い足
+const pomDog=(B,u,sc,hat,st,bundle,k)=>{const R='M153 13C134 10 117 15 107 26 97 31 89 41 87 53c-3 4-6 6-10 7 0 10 3 18 7 25-3 5-6 7-10 8 3 13 11 23 21 30-1 5-3 7-6 9 14 17 38 24 64 24',
+ leg=(x,y,w,c)=>`<path d="M${x} ${y}q3 18 1 ${196-y}h${w}q0-20 3-${196-y}z" fill="${c}"/>`;
+ return `<g class="tl"><path d="M76 134C50 142 20 134 6 112c5 1 8 0 11-2C6 98 2 82 8 66c3 4 6 6 10 6 1-17 12-31 28-37 0 5 1 8 4 11 15-9 33-6 44 6z" fill="${B.m}"/><path d="M22 106q20 14 44 12M22 80q14 20 40 26M36 56q6 22 30 36" fill="none" stroke="#e9c48f" stroke-width="3.500"/></g>
+${leg(90,168,14,B.s)}${paw(99,193,B.m,"p2",13)}
+<path d="M70 104C44 112 28 132 31 154c-3 3-5 5-9 6 5 14 15 23 28 25 0 3 0 5-2 7 16 3 30 0 40-7 20 6 60 6 92-4 16-14 14-60-10-76z" fill="${B.c}"/>
+<g clip-path="url(#${u}p)" ${N}><path d="M20 158q22-16 44-2 12 10 8 40H10z" fill="${B.m}"/><path d="M74 186q50-14 120-4v18H74z" fill="${B.s}" opacity=".55"/>${k[4]?WEAR[k[4]].g(176,112):''}</g>
+<path d="M70 104C44 112 28 132 31 154c-3 3-5 5-9 6 5 14 15 23 28 25 0 3 0 5-2 7 16 3 30 0 40-7 20 6 60 6 92-4" fill="none"/>${k[4]?'':`<path d="M56 134q-9 9-9 20M78 150q-6 9-4 20" fill="none" stroke="${B.s}" stroke-width="3.500"/>`}
+${leg(126,166,18,B.s)}${leg(162,166,18,B.s)}
+<g transform="translate(18 18) scale(.8)">${bundle}</g>
+<path d="M38 120q34 14 66 4" stroke="#33231d" stroke-width="7" fill="none"/><path d="M38 120q34 14 66 4" stroke="#fffaf0" stroke-width="4" stroke-dasharray="7 5" fill="none"/><g stroke-width="2.500">${st.slice(-4).map((c,i)=>mam(40+i*22,c)).join('')}</g>
+${paw(59,198,B.m,'p1',15)}${paw(135,199,B.m,'p2',15)}${paw(172,198,B.m,'p1',15)}
+<path d="M104 138c-2 10 0 20 8 27l-1 7c8 3 15 3 21 1 3 7 10 12 21 15 11-3 18-8 21-15 6 2 13 2 21-1l-1-7c8-7 10-17 8-27z" fill="${B.m}"/><g class="hd">${mir(`<path d="${R}h2V13z" fill="${B.c}" ${N}/>`)}${mir(`<path d="${R}" fill="none"/>`)}
+${sc.g?sc.g(1):`<path d="M88 121q65 48 130 0l-3 20q-62 40-124 0z" fill="${sc.c}"/><path d="M88 121q65 48 130 0l-3 20q-62 40-124 0z" fill="url(#${u}k)"/>`}
+${mir(`<path d="M101 42C94 28 96 18 104 17c11 1 19 8 24 17" fill="${B.c}"/><path d="M106 40c-4-9-3-15 1-15 7 1 11 5 14 10z" fill="${B.m}" ${N}/><path d="M102 58q-6 9-5 20M103 94q4 11 13 18M143 26q-7 2-11 7" fill="none" stroke="${B.s}" stroke-width="3.500"/>`)}
+<g ${N}><path d="M153 53c-9-7-28-6-36 7-5 8-4 17-7 23 4 0 6 1 7 3 0 8 2 13 7 18 8 9 18 13 29 13s21-4 29-13c5-5 7-10 7-18 1-2 3-3 7-3-3-6-2-15-7-23-8-13-27-14-36-7z" fill="${B.s}"/><path d="M153 78c-7 0-9 8-15 13-6 4-9 7-8 13 2 8 12 13 23 13s21-5 23-13c1-6-2-9-8-13-6-5-8-13-15-13z" fill="${B.m}"/><ellipse cx="136" cy="65" rx="5.500" ry="4" fill="${B.m}"/><ellipse cx="170" cy="65" rx="5.500" ry="4" fill="${B.m}"/><ellipse cx="121" cy="98" rx="8.500" ry="5.500" fill="#f3a893"/><ellipse cx="185" cy="98" rx="8.500" ry="5.500" fill="#f3a893"/><g class="ey">${eyes(20,81,8)}</g></g>
+<path d="M145 89q1-5 8-5t8 5q-1 6-8 8-7-2-8-8z" fill="#33231d"/><ellipse stroke="none" cx="151" cy="87.500" rx="2.500" ry="1.300" fill="#8d7a70"/><path d="M144 102q9 5 18 0 1 14-9 14t-9-14z" fill="#7a2f2a" stroke-width="2.500"/><path d="M147 110q6-5 12 0-1 6-6 6t-6-6z" fill="#ee8f8a" ${N}/><path d="M153 96v5m-12-1q5 7 12 1 7 6 12-1" fill="none" stroke-width="3"/>${FACE[k[5]].g(EY.pom)}${HAT[hat].g}
+${CHARM[k[6]].g}</g>`};
+const paw=(x,y,c,k,w=22)=>`<g class="${k}"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="13" fill="${c}"/><path d="M${x-6} ${y+1}v9m12-9v9" stroke-width="3"/></g>`;
+const dog=(st=[],k0=look())=>{const k=okLook(k0.join('')),B=BREED[k[0]],T=B.t||'shiba',u='g'+ ++uid,sc=SCARF[k[2]],hat=[2,3,4].includes(k[1]),C=B.b||B.c,Sh=B.bs||B.s,M=B.m||'#fff6e3',pwc=T=='poodle'?B.m:M,chi=T=='chi',big=B.big;
+ const top=(big?-42:0)-(hat?32:T=='chi'||T=='husky'||T=='poodle'?6:0);
+ const bodyP=big?'M42 194C34 150 36 82 70 68q14-6 30-6h72c22 10 30 60 27 132h-42l-3-26h-10l-2 26h-38l-3-32q-10 4-20 1l4 31z':T=='poodle'?curl(112,152,66,44,19):chi?'M62 194C52 156 62 124 98 118h76c16 12 20 42 17 76z':'M44 194c-8-50-2-86 40-88h92c18 12 24 50 22 88z';
+ const marks=T=='beagle'?`<path d="M40 100h100q8 34-20 44-34 10-80 2z" fill="#3f3633"/><path d="M30 134q50 26 96 6l6 14q-50 22-104 4z" fill="${B.c}"/>`:big&&T=='husky'?`<path d="M30 150q60 26 180-10v60H30z" fill="${M}"/>`:T=='bern'?`<path d="M36 162h52v40H36zM108 160h100v40H108z" fill="#c8743a"/>`:big?`<path d="M36 150q30 20 70 8l100-8v50H30z" fill="${Sh}" opacity=".45"/>`:T=='poodle'?'':`<path d="M36 172q60 22 170-6v36H36z" fill="${Sh}"/>`;
+ const up=big?'translate(0 -42)':'',fr=T=='poodle'?curls([[66,150],[88,166],[62,172],[112,158],[130,176],[96,140,4]],B.s):big?'':'<path d="M93 164q5 12 1 24M150 168q-4 10-1 20" fill="none" stroke-width="3.500"/>';
+ const bundle=PACK[k[3]].g(u);
+ return `<svg class="dog${big?' big':chi?' tiny':''}${hat?' hat':''}" viewBox="-4 ${top} ${chi?256:244} ${216-top}" style="--z:${SIZE[k[7]].z}" role="img" aria-label="お守りを${st.length}個つけた${B.n}" stroke="#33231d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><defs><clipPath id="${u}b"><path d="${bodyP}"/></clipPath><pattern id="${u}s" width="18" height="9" patternUnits="userSpaceOnUse">${[[9,0],[0,4.5],[18,4.5],[9,9],[0,13.5],[18,13.5],[9,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1e4a7a" stroke="#9cc3e0" stroke-width="1.300"/><circle cx="${x}" cy="${y}" r="5.500" fill="none" stroke="#9cc3e0" stroke-width="1.300"/><circle cx="${x}" cy="${y}" r="2" fill="#9cc3e0" stroke="none"/>`).join('')}</pattern><pattern id="${u}k" width="12" height="12" patternUnits="userSpaceOnUse"><path d="${sc.k?'M2 8q0-6 5-6 4 0 4 4 0 3-3 3-2 0-2-2':'M8.500 0A8.500 8.500 0 0 1 0 8.500M3.500 0A8.500 8.500 0 0 0 12 8.500M0 3.500A8.500 8.500 0 0 1 8.500 12M12 3.500A8.500 8.500 0 0 0 3.500 12'}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.300"/></pattern></defs>
+${T=='pom'?`<defs><clipPath id="${u}p"><path d="M70 104C44 112 28 132 31 154c-3 3-5 5-9 6 5 14 15 23 28 25 0 3 0 5-2 7 16 3 30 0 40-7 20 6 60 6 92-4 16-14 14-60-10-76z"/></clipPath><clipPath id="${u}r"><path d="M153 17C135 10 117 15 107 26 95 32 88 44 88 57c-3 4-6 6-10 7 1 12 3 22 8 31-3 4-5 6-9 7 4 14 12 24 22 30-1 4-3 7-6 9 9 9 18 13 27 15 0 4 0 6-2 9 12 8 23 11 35 13 12-2 23-5 35-13-2-3-2-5-2-9 9-2 18-6 27-15-3-2-5-5-6-9 10-6 18-16 22-30V17z"/></clipPath></defs>${pomDog(B,u,sc,k[1],st,bundle,k)}`:`<g transform="${up}"><g class="tl">${TAIL[T](B)}</g></g>
+${big?`<path d="M84 150h26l2 40H86zM142 150h22v40h-20z" fill="${Sh}"/>`:''}<path d="${bodyP}" fill="${C}" ${N}/><g clip-path="url(#${u}b)" ${N}>${marks}<path d="${big?'M128 80c-6 50 10 70 32 84 22-14 34-44 32-84z':'M138 126c-6 36 12 58 36 62l16-56z'}" fill="${M}"/>${k[4]?WEAR[k[4]].g(big?142:chi?176:172,big?70:112):''}</g><path d="${bodyP}" fill="none"/>${k[4]?'':fr}
+<g transform="${chi?'translate(20 20) scale(.92)':up}">${bundle}</g>
+<g transform="${chi?'translate(14 14)':up}"><path d="M45 118q40 14 84 2" stroke="#33231d" stroke-width="7" fill="none"/><path d="M45 118q40 14 84 2" stroke="#fffaf0" stroke-width="4" stroke-dasharray="7 5" fill="none"/><g stroke-width="2.500">${st.slice(-4).map((c,i)=>mam(48+i*22,c)).join('')}</g></g>
+${paw(66,196,pwc,'p1',chi?17:22)}${paw(126,197,pwc,'p2',chi?17:22)}${paw(181,196,pwc,'p1',chi?16:21)}
+<g transform="${up}">${sc.g?sc.g(0):`<path d="M99 118q54 42 108-2l-3 21q-50 34-102 2z" fill="${sc.c}"/><path d="M99 118q54 42 108-2l-3 21q-50 34-102 2z" fill="url(#${u}k)"/>`}
+<g class="hd">${HEAD[T](B)}${FACE[k[5]].g(EY[T])}${HAT[k[1]].g}</g>
+${CHARM[k[6]].g}</g>`}</svg>`};
+const mon='<svg class="mon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e6a21e" stroke="#231d1c" stroke-width="2"/><path d="M8.500 8.500h7v7h-7z" fill="#fffaf0" stroke="#231d1c" stroke-width="2"/></svg>';
 const torii='<svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#fffaf0" stroke-width="6"><path d="M4 12q26 7 52 0M11 26h38M18 16v40M42 16v40"/></svg>';
 const PIC='<svg viewBox="0 0 300 200" role="img" aria-label="見本の写真：コートに置いたラケットとボール"><path fill="#4d8d9c" d="M0 0h300v200H0z"/><path d="M0 60h300M210 0v200" stroke="#fff" stroke-width="6"/><g transform="rotate(-28 120 120)"><path d="M108 140h24v52h-24z" fill="#33231d"/><rect x="72" y="34" width="96" height="116" rx="34" fill="#c13a22" stroke="#fffaf0" stroke-width="6"/></g><circle cx="236" cy="132" r="22" fill="#f2df4e"/><g fill="#a99a22"><circle cx="229" cy="125" r="3"/><circle cx="243" cy="126" r="3"/><circle cx="236" cy="138" r="3"/></g></svg>';
 const seed=()=>({view:'home',cur:'demo',to:'',dogs:{demo:{wish:'ピックルボールをやってみたい',days:2,owner:{n:'けんじ',p:'兵庫県',c:2},stops:[
@@ -113,15 +270,17 @@ const seed=()=>({view:'home',cur:'demo',to:'',dogs:{demo:{wish:'ピックルボ�
  {n:'さき',p:'東京都',c:3,m:'ごめん、ピックルボールはわからん！ 詳しそうな人に回しとくね。'},
  {n:'たく',p:'北海道',c:1,m:'最初は空振りばかり。ラケットは借りられたよ。',s:1}],
  thanks:'みんな、ありがとう。最初はそんな感じでいいんだと思えて、気が楽になりました。'}}});
-let S=seed(),draft={},prof=null,box={own:{},done:{}};
-if(LIVE){S={view:'load',cur:'',to:'',err:'',dogs:{}};try{box=JSON.parse(localStorage.okage)||box}catch{}}
-const save=()=>{try{localStorage.okage=JSON.stringify(box)}catch{}};
+let S=seed(),draft={},prof=null,box={own:{},done:{},coin:LIVE?10:100,have:[],look:[0,0,0,0,0,0,0,0],looks:{},got:{}};
+if(LIVE){S={view:'load',cur:'',to:'',err:'',dogs:{}};try{Object.assign(box,JSON.parse(localStorage.okage));box.look=okLook(box.look.join('')).map((x,i)=>TEGATA&&box.tegata||!KIT[i][x].y||box.have.includes(i+'-'+x)?x:0)}catch{}}
+const pass=()=>TEGATA&&!!box.tegata;
+const has=(i,x)=>pass()||!KIT[i][x].y||box.have.includes(i+'-'+x);
+const save=()=>{if(LIVE)try{localStorage.okage=JSON.stringify(box)}catch{}};
 const D=()=>S.dogs[S.cur],mine=()=>LIVE?!!box.own[S.cur]:S.cur=='mine',meIn=()=>LIVE?!!box.done[S.cur]:D().stops.some(x=>x.me);
 const ended=()=>LIVE&&Date.now()>=D().end;
 const left=()=>{if(!LIVE)return D().days+'日';const h=(D().end-Date.now())/36e5;return h>24?Math.ceil(h/24)+'日':Math.max(1,Math.ceil(h))+'時間'};
 const api=async(q,post)=>{let j;try{j=await(await fetch(post?API:API+'?'+new URLSearchParams(q),post?{method:'POST',body:JSON.stringify(q)}:{})).json()}catch{throw Error('つながりませんでした。電波のよいところで、もう一度お試しください。')}if(!j.ok)throw Error(j.error);return j};
-const put=(id,d)=>{d.stops.forEach(x=>x.me=x.id==box.done[id]);S.dogs[id]=d};
-const url=()=>LIFF?`https://miniapp.line.me/${LIFF}?d=${S.cur}`:location.origin+location.pathname+'?d='+S.cur;
+const put=(id,d)=>{d.stops.forEach(x=>x.me=x.id==box.done[id]);d.look=okLook(box.looks[id]);S.dogs[id]=d};
+const url=()=>(LIFF?`https://miniapp.line.me/${LIFF}`:location.origin+location.pathname)+'?d='+S.cur+(D().look.some(Boolean)?'&k='+D().look.join(''):'');
 const openDog=async id=>{S.view='load';render();try{put(id,(await api({a:'dog',d:id})).dog);S.cur=id;S.to='';history.replaceState(null,'',location.pathname+'?d='+id);go(ended()?'goal':'dog')}catch(x){S.err=x.message;S.retry=id;S.view='err';render()}};
 
 const board=(d,done)=>{
@@ -135,48 +294,67 @@ const board=(d,done)=>{
   if(x.k=='end')return `<button class="stop end" data-end ${at}><i>${torii}</i>${here}<b>お伊勢さん</b></button>`;
   return `<button class="stop${x.me?' me':''}" data-stop="${x.k=='s'?x.i:x.k}" ${at}><i>${av(x)}</i>${here}<b>${x.k=='start'?'出発':i+'番目'}${x.me?'・あなた':''}<br>${esc(x.p)}<br>${esc(x.n)}さん</b></button>`}).join('')+'</div>'};
 
-const who=()=>`<div class="f"><b>旅人の姿</b><div class="icons" role="radiogroup" aria-label="旅人の姿">${prof?.pic?`<label><input type="radio" name="ic" id="icL" value="line" ${draft.pic?'checked':''}><img src="${esc(prof.pic)}" alt="">LINE</label>`:''}${ICON.map((x,i)=>`<label><input type="radio" name="ic" id="ic${i}" value="${i}" ${!draft.pic&&i==(draft.c??1)?'checked':''}>${man(i)}${x[0]}</label>`).join('')}</div></div>
-<div class="two"><div class="f"><label for="nick">ニックネーム</label><input type="text" id="nick" maxlength="20" value="${esc(draft.n)}"></div><div class="f"><label for="pref">いる場所</label><select id="pref"><option value="">選ぶ</option>${PREF.map(p=>`<option ${p==draft.p?'selected':''}>${p}</option>`).join('')}</select></div></div>`;
+const who=()=>`<div class="f"><b>アイコンを選ぶ</b><div class="icons" role="radiogroup" aria-label="アイコンを選ぶ">${prof?.pic?`<label><input type="radio" name="ic" id="icL" value="line" ${draft.pic?'checked':''}><img src="${esc(prof.pic)}" alt="">LINE</label>`:''}${ICON.map((x,i)=>`<label><input type="radio" name="ic" id="ic${i}" value="${i}" ${!draft.pic&&i==(draft.c??1)?'checked':''}>${man(i)}${x[0]}</label>`).join('')}</div></div>
+<div class="two"><div class="f"><label for="nick">ニックネーム</label><input type="text" id="nick" maxlength="20" value="${esc(draft.n)}"></div><div class="f"><label for="pref">いまいる都道府県</label><select id="pref"><option value="">選ぶ</option>${PREF.map(p=>`<option ${p==draft.p?'selected':''}>${p}</option>`).join('')}</select></div></div>`;
 const chips=(a,t)=>`<div class="chips">${a.map(x=>`<button type="button" data-fill="${t}">${x}</button>`).join('')}</div>`;
 
+const LAND=`<svg class="land" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true" stroke="#231d1c" stroke-width="4" stroke-linejoin="round">${[0,600].map(x=>`<g transform="translate(${x} 0)"><path d="M-4 70Q75 30 150 62t150 8 150-10 154 10V174H-4z" fill="#2d6b5a"/><path d="M96 74V36h9v38zM430 70V30h9v40z" fill="#8a5a34"/><path d="M70 40q4-16 22-14 10-14 24 0 16-2 18 14zM404 34q4-16 22-14 10-14 24 0 16-2 18 14z" fill="#7fb3a3"/><path d="M-4 112q150-14 300 0t304 0v62H-4z" fill="#e6a21e"/></g>`).join('')}</svg>`;
+let li=0;
+const lines=()=>{const d=D(),l=d.stops.at(-1),fin=S.fin;return fin?['ただいま！',`${d.stops.length}人に会ってきたよ`,...d.stops.slice(-3).map(x=>`${x.n}さん、やさしかったなあ`)]:[l?`いまは${l.p}の${l.n}さんのところだよ`:'これから出発だよ',`「${d.wish}」を運んでるよ`,...(d.stops.length?[`お守りが${d.stops.length}個になったよ`]:[]),`旅はあと${left()}だよ`]};
+const tegata=b=>`<div class="tegata"><i></i><h3>無料手形</h3><p>検証中は、犬の支度が<br>ぜんぶ無料です</p><b>${b?'受取済':'おかげ犬'}</b></div>`;
+const give=()=>!TEGATA?'':pass()?'<p class="passed">無料手形で、いまはぜんぶ無料</p>':`<button class="gift" data-gift>${tegata()}<span class="btn red">無料手形を受け取る</span></button>`;
+const purse=b=>`<div class="purse"><span>${mon}${box.coin}文</span>${b?'<button class="btn sub" data-go="shop">犬の支度</button>':''}</div>`;
 const V={
+shop:()=>{const T=S.tab||0,t=S.try||(S.try=[...box.look]),need=t.map((x,i)=>has(i,x)?0:KIT[i][x].y),sum=need.reduce((a,b)=>a+b),nm=t.flatMap((x,i)=>need[i]?[KIT[i][x].n]:[]).join('と');
+return `<div class="top" style="background:var(--teal);color:var(--ink)"><h2 style="color:inherit">犬の支度</h2><span class="days" style="margin:0">${mon}${box.coin}文</span>${dog([],t)}</div><div class="pad" style="border-top:4px solid var(--ink);padding-top:16px">${give()}
+<div class="tabs" role="group" aria-label="支度の種類">${KN.map((h,i)=>`<button data-tab="${i}" aria-pressed="${i==T}">${h}</button>`).join('')}</div>
+<div class="kit${T==7?' size':''}">${KIT[T].map((x,j)=>`<button data-try="${T}${j}" aria-pressed="${t[T]==j}">${dog([],t.map((v,q)=>q==T?j:q==7?0:v))}${x.n}<small>${has(T,j)?(!x.y?'はじめから':box.have.includes(T+'-'+j)?'もっている':`<del>${mon}${x.y}文</del> <strong>無料</strong>`):mon+x.y+'文'}</small></button>`).join('')}</div>
+<p class="note">誰かの犬を次の人へ渡すと10文、その犬の持ち主からお礼が届くと、もう5文もらえます。</p>
+<div class="buy">${sum?(sum<=box.coin?`<p><b>${nm}</b></p><button class="btn red" data-buy>${sum}文で手に入れる</button>`:`<p>${nm}まで、あと${sum-box.coin}文です。</p>`):'<p>この姿で、次の犬が旅に出ます。</p>'}${sum?'':'<button class="btn red" data-go="new">犬を出す</button>'}</div></div>`},
+pet:()=>{const d=D();S.fin=ended()||!!S.fin&&!LIVE;li=0;return `<section class="scene ${S.fin?'fin':'walk'}"><div class="sun"></div>${LAND}<button class="pup" data-pup aria-label="犬をなでる">${dog(d.stops.map(x=>x.c))}</button><p class="say" aria-live="polite">${esc(lines()[0])}</p></section>
+<div class="pad"><p>犬を押すと、よろこびます。</p>${d.stops.length?`<h3>もらったお守り</h3><div class="hang">${d.stops.map((x,i)=>`<button data-stop="${i}" style="background:${[2,3,4].includes((+x.c||0)%8)?'#2d6b5a':K(x.c)}">${esc(x.p)}<br>${esc(x.n)}さん</button>`).join('')}</div>`:'<p>お守りは、まだありません。</p>'}<button class="btn sub" data-go="${S.fin?'goal':'dog'}">犬が歩いた道を見る</button></div>`},
 load:()=>`<section class="hero" style="min-height:70vh"><div class="sun"></div><h1>おかげ犬</h1><p>犬を呼んでいます</p>${dog()}</section>`,
 err:()=>`<div class="top"><h2>犬に会えませんでした</h2>${dog()}</div><div class="sea"></div><div class="pad"><p role="alert">${esc(S.err)}</p><button class="btn red" data-dog="${esc(S.retry)}">もう一度ためす</button><button class="btn sub" data-go="home">はじめの画面へ</button></div>`,
 home:()=>`<section class="hero"><div class="sun"></div><h1>おかげ犬</h1><p>やってみたいを、犬に預ける。</p>${dog([0,1,3])}</section><div class="sea"></div>
 <div class="pad"><p>江戸のころ、お伊勢さんへ行けない人の代わりに、犬がお参りの旅をしたと伝わります。あなたの「やってみたい」も、犬が人から人へ運びます。</p>
-<div class="stack"><button class="btn red" data-go="new">犬を出す</button>${LIVE?Object.entries(box.own).reverse().map(([k,v])=>`<button class="btn sub" data-dog="${esc(k)}">自分の犬「${esc(v.w)}」</button>`).join('')+Object.keys(box.done).reverse().map(k=>`<button class="btn sub" data-dog="${esc(k)}">運んだ犬「${esc(box.w?.[k]||'')}」</button>`).join(''):`${S.dogs.mine?'<button class="btn sub" data-own>自分の犬の様子を見る</button>':''}<button class="btn sub" data-go="dog">届いた犬を見る</button>`}</div></div>`,
-new:()=>`<div class="top"><h2>犬に、何を預けますか</h2>${dog()}</div><div class="sea"></div><form class="pad" id="fnew">
+${give()}${purse(1)}<div class="stack"><button class="btn red" data-go="new">犬を出す</button>${LIVE?Object.entries(box.own).reverse().map(([k,v])=>`<button class="btn sub" data-dog="${esc(k)}">自分の犬「${esc(v.w)}」</button>`).join('')+Object.keys(box.done).reverse().map(k=>`<button class="btn sub" data-dog="${esc(k)}">運んだ犬「${esc(box.w?.[k]||'')}」</button>`).join(''):`${S.dogs.mine?'<button class="btn sub" data-own>自分の犬の様子を見る</button>':''}<button class="btn sub" data-go="dog">届いた犬を見る</button>`}</div></div>`,
+new:()=>`<div class="top"><h2>犬に、何を預けますか</h2>${dog()}</div><div class="sea"></div><form class="pad" id="fnew"><button type="button" class="btn sub" data-go="shop">犬の種類と飾りを選ぶ</button>
 <div class="f"><label for="wish">やってみたいこと</label><textarea id="wish" maxlength="60" placeholder="ぼんやりしたままで大丈夫です">${esc(draft.wish)}</textarea>${chips(['ピックルボールをやってみたい','小さなお店を開いてみたい','何か新しいことを始めたい'],'wish')}</div>
 ${who()}<p class="err" role="alert"></p><button class="btn red">犬を送り出す</button><p class="note">3日たつと、みんなの言葉を持って帰ってきます。途中で止まっても帰ってきます。</p></form>`,
 dog:()=>{const d=D(),l=d.stops.filter(x=>!x.me).at(-1),me=meIn();return `<div class="top"><p>${mine()?'あなたの犬は、旅の途中です':me?'あなたが渡した犬は、旅の途中です':`${esc((l||d.owner).n)}さんが、あなたを思い浮かべて渡しました`}</p><h2>「${esc(d.wish)}」</h2><p>${mine()?'':esc(d.owner.n)+'さんの願い'}</p><span class="days">旅はあと${left()}</span>${dog(d.stops.map(x=>x.c))}</div><div class="sea"></div>
 <div class="pad">${me||mine()?'':`<p>江戸のころ、お伊勢さんへ行けない人の代わりに、犬がお参りの旅をしたと伝わります。この犬も、${esc(d.owner.n)}さんの願いを背負って旅をしています。</p><button class="btn red" data-go="write">ひと言そえて、次の人へ</button>`}
-<h3>ここまでの道</h3>${me||mine()?'':`<p>あなたは${d.stops.length+1}番目です。コマを押すと、犬にくれたものが見られます。</p>`}${board(d)}
+<button class="btn sub" data-go="pet">犬だけを見る</button><h3>ここまでの道</h3>${me||mine()?'':`<p>あなたは${d.stops.length+1}番目です。コマを押すと、犬にくれたものが見られます。</p>`}${board(d)}
 ${me||mine()?'<button class="btn red" data-go="send">LINEで渡す文をもう一度見る</button>'+(LIVE?'':'<button class="btn sub" data-go="goal">3日後を見る（試作用）</button>'):''}${LIVE||mine()?'':'<p class="note">登場する人と言葉は見本です。</p>'}</div>`},
 write:()=>`<div class="top"><h2>犬に、ひと言ください</h2><p>${esc(D().owner.n)}さんの願い「${esc(D().wish)}」</p>${dog(D().stops.map(x=>x.c))}</div><div class="sea"></div><form class="pad" id="fwrite">
 <div class="f"><label for="msg">知っていること、何かを始めたときのこと</label><textarea id="msg" maxlength="140" placeholder="例：最初は友だちについて行っただけ">${esc(draft.m)}</textarea>${chips(['ごめん、わからん！ 詳しそうな人に回しとくね','応援してます。次の人へ！','私の最初の一歩は、'],'msg')}</div>
 <div class="f"><b>写真（なくても大丈夫）</b><div class="ph"><span id="pv">${draft.ph?`<img src="${draft.ph}" alt="選んだ写真">`:''}</span><label class="file btn sub">写真を選ぶ・撮る<input type="file" id="photo" accept="image/*"></label></div></div>
 ${who()}<p class="err" role="alert"></p><button class="btn red">お守りを結ぶ</button><p class="note">ひと言と写真は、この犬のリンクを持つ人が見られます。</p></form>`,
-send:()=>{const d=D();return `<div class="top"><h2>${mine()?'最初の人へ':'次の人へ'}</h2><p>この願いに、自分より少し近そうな人をひとり思い浮かべてください。</p>${dog(d.stops.map(x=>x.c))}</div><div class="sea"></div><div class="pad">
+send:()=>{const d=D();return `<div class="top"><h2>${mine()?'最初の人へ':'次の人へ'}</h2><p>この願いに、自分より少し近そうな人をひとり思い浮かべてください。</p>${dog(d.stops.map(x=>x.c))}</div><div class="sea"></div><div class="pad">${S.pay?`<p class="pay" role="status">${mon}運んでくれたお礼に、${S.pay}文もらいました。いま${box.coin}文です。</p>`:''}
 <div class="f"><label for="txt">LINEで送る文</label><textarea id="txt" style="min-height:250px">${esc(S.to||txt())}</textarea></div>
 <div class="stack"><a class="btn line" id="line" target="_blank" rel="noopener">LINEで送る</a><button class="btn sub" id="copy">文をコピー</button><button class="btn sub" data-go="dog">犬の様子を見る</button></div>${LIVE?'':'<p class="note">見本なので、犬のページのURLは入っていません。</p>'}</div>`},
 goal:()=>{const d=D();return `<div class="top" style="background:var(--red)"><p>3日間の旅が終わりました</p><h2>おかえり</h2><p>「${esc(d.wish)}」</p>${dog([...d.stops.map(x=>x.c),...(LIVE||mine()?[]:[6])])}</div><div class="sea"></div><div class="pad">
-${mine()&&!d.thanks?`<form class="f" id="fthx"><label for="thx">運んでくれた人へ、お礼をひと言</label><textarea id="thx" maxlength="140"></textarea>${chips(['みんな、ありがとう。','運んでくれて、うれしかったです。'],'thx')}<p class="err" role="alert"></p><button class="btn red">お礼を届ける</button></form>`:`<section class="thanks"><h3>${esc(d.owner.n)}さんから、みなさんへ</h3><p>${esc(d.thanks||'お礼は、まだ届いていません。')}</p>${d.after?`<h3 style="margin-top:14px">その後のこと</h3><p>${esc(d.after)}</p>`:''}</section>`}
-<h3>犬が歩いた道</h3>${board(d,1)}
+${mine()&&!d.thanks?`<form class="f" id="fthx"><label for="thx">運んでくれた人へ、お礼をひと言</label><textarea id="thx" maxlength="140"></textarea>${chips(['みんな、ありがとう。','運んでくれて、うれしかったです。'],'thx')}<p class="note">お礼を届けると、運んだ人に5文ずつ届きます。</p><p class="err" role="alert"></p><button class="btn red">お礼を届ける</button></form>`:`<section class="thanks"><h3>${esc(d.owner.n)}さんから、みなさんへ</h3>${S.gift?`<p style="font-weight:700">${mon}お礼に${S.gift}文もらいました。</p>`:''}<p>${esc(d.thanks||'お礼は、まだ届いていません。')}</p>${d.after?`<h3 style="margin-top:14px">その後のこと</h3><p>${esc(d.after)}</p>`:''}</section>`}
+<button class="btn sub" data-go="pet">犬だけを見る</button><h3>犬が歩いた道</h3>${board(d,1)}
 ${mine()?(d.thanks&&!d.after?`<form class="f" id="faft"><label for="aft">その後のこと（書かなくても大丈夫）</label><textarea id="aft" maxlength="140" placeholder="やってみたら、いつでも書き足せます"></textarea><p class="err" role="alert"></p><button class="btn sub">書き足す</button></form>`:''):`<button class="btn red" data-go="new">自分の犬を出す</button>${LIVE?'':'<p class="note">登場する人と言葉は見本です。</p>'}`}</div>`}
 };
 const txt=()=>mine()?`やってみたいことがあって、犬を旅に出しました🐕\n\n「${D().wish}」\n\n何か知っていそうだと思って、あなたに渡します。ひと言そえて、思い浮かぶ人に回してもらえるとうれしいです。\n「わからん、次へ」だけでも、ここで止めても大丈夫です。\n\n${LIVE?url():'（ここに犬のページのURL）'}`
 :`知り合いから、願いを運ぶ犬が回ってきました🐕\n\n「${D().wish}」という人の犬です。\n\nあなたなら何か知っていそうだと思って渡します。ひと言そえて、思い浮かぶ人に回してもらえるとうれしいです。\n「わからん、次へ」だけでも、ここで止めても大丈夫です。\n\n${LIVE?url():'（ここに犬のページのURL）'}`;
 const line=()=>{const a=$('#line');if(a)a.href='https://line.me/R/share?text='+encodeURIComponent($('#txt').value)};
 const render=()=>{app.innerHTML=V[S.view]();line()};
-const go=v=>{S.view=v;if(location.hash!='#'+v)location.hash=v;render();scrollTo(0,0)};
+const go=v=>{if(v!='send')S.pay=0;if(v!='shop')S.try=null;S.gift=0;if(v=='goal'&&meIn()&&D().thanks&&!box.got[S.cur]){box.got[S.cur]=1;box.coin+=5;S.gift=5;save()}if(v!='pet')S.fin=v=='goal';S.view=v;if(location.hash!='#'+v)location.hash=v;render();scrollTo(0,0)};
 const show=x=>{dlg.innerHTML=`<div class="mamori" style="background:${[2,3,4].includes((+x.c||0)%8)?'#2d6b5a':K(x.c)}"><h3>${esc(x.h)}</h3><div class="t">${esc(x.m)}${x.s?PIC:''}${x.ph?(x.ph===true?'<p id="phw" class="note">写真を開いています</p>':`<img src="${x.ph}" alt="犬にくれた写真">`):''}</div><button class="btn sub" data-close>閉じる</button></div>`;dlg.showModal();if(x.ph===true)api({a:'photo',d:S.cur,s:x.id}).then(j=>{const w=$('#phw'),i=new Image;i.alt='犬にくれた写真';i.src=j.data;w?.replaceWith(i)},()=>{const w=$('#phw');if(w)w.textContent='写真を開けませんでした'})};
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(e.target==dlg)return dlg.close();if(!t)return;const a=t.dataset;
- if('close'in a)dlg.close();
+ if('close'in a){dlg.close();if(a.go&&S.view!='shop')go('shop')}
  else if(a.dog)openDog(a.dog);
+ else if(a.tab){S.tab=+a.tab;const x=$('.tabs').scrollLeft;render();$('.tabs').scrollLeft=x;$(`[data-tab="${a.tab}"]`).focus({preventScroll:true})}
+ else if(a.try){const x=$('.tabs').scrollLeft;S.try[+a.try[0]]=+a.try[1];if(S.try.every((x,i)=>has(i,x))){box.look=[...S.try];save()}render();$('.tabs').scrollLeft=x;$(`[data-try="${a.try}"]`)?.focus({preventScroll:true})}
+ else if('buy'in a){S.try.forEach((x,i)=>{if(!has(i,x)){box.coin-=KIT[i][x].y;box.have.push(i+'-'+x)}});box.look=[...S.try];save();render()}
+ else if('gift'in a){box.tegata=1;save();render();dlg.innerHTML=tegata(1)+'<button class="btn red" data-close style="margin-top:14px">犬の支度をする</button>';dlg.querySelector('button').dataset.go='shop';dlg.showModal()}
+ else if('pup'in a){const L=lines();$('.say').textContent=L[++li%L.length];t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop')}
  else if('own'in a){S.cur='mine';S.to='';go('dog')}
- else if(a.go){if(LIVE){if(a.go=='home')history.replaceState(null,'',location.pathname)}else if(t.closest('#bar')||S.view=='home'&&a.go=='dog'){S.cur=a.go=='goal'&&mine()?'mine':'demo';S.to=''}go(a.go)}
+ else if(a.go){if(LIVE){if(['home','new','shop'].includes(a.go))history.replaceState(null,'',location.pathname)}else if(t.closest('#bar')||S.view=='home'&&a.go=='dog'){S.cur=['goal','pet'].includes(a.go)&&mine()?'mine':'demo';S.to=''}go(a.go)}
  else if(a.fill){const f=$('#'+a.fill);f.value=t.textContent;f.dispatchEvent(new Event('input',{bubbles:true}));f.focus()}
  else if(a.stop){const d=D(),x=a.stop=='start'?{...d.owner,m:d.wish,h:`${d.owner.p}の${d.owner.n}さんが預けた願い`}:a.stop=='x'?{n:'ゆか',p:'鹿児島県',c:6,m:'週末だけやってます。見てるだけの日もあるよ。'}:d.stops[a.stop];show({...x,h:x.h||`${x.p}の${x.n}さんが犬にくれたもの`})}
  else if('end'in a){const d=D(),g=S.view=='goal';show({c:0,h:'お伊勢さん',m:g?(d.thanks||'ここに、あなたのお礼が届きます。'):`あと${left()}で、犬はここに着きます。着いたら${d.owner.n}さんからのお礼が届きます。`})}
@@ -191,30 +369,31 @@ app.addEventListener('submit',async e=>{e.preventDefault();const F=e.target,id=F
  if(late&&!v)return er('ひと言だけ書いてください。');
  if(w&&!draft.wish?.trim())return er('やってみたいことを書いてください。');
  if(id=='fwrite'&&!draft.m?.trim()&&!draft.ph)return er('ひと言か写真の、どちらかをそえてください。');
- if(!late&&(!me.n||!me.p))return er('ニックネームと、いる場所を入れてください。');
+ if(!late&&(!me.n||!me.p))return er('ニックネームと都道府県を入れてください。');
  const b=F.querySelector('button.red,button.sub'),old=b.textContent;
  if(LIVE){b.disabled=true;b.textContent='犬に渡しています';er('');
   try{
    if(late){put(S.cur,(await api({a:'thanks',d:S.cur,key:box.own[S.cur].k,m:v},1)).dog);return go('goal')}
-   if(w){const j=await api({a:'new',wish:draft.wish,...me},1);box.own[j.d]={k:j.key,w:draft.wish.trim()};S.cur=j.d;put(j.d,j.dog);history.replaceState(null,'',location.pathname+'?d='+j.d)}
+   if(w){const j=await api({a:'new',wish:draft.wish,...me},1);box.own[j.d]={k:j.key,w:draft.wish.trim()};box.looks[j.d]=box.look.join('');S.cur=j.d;put(j.d,j.dog);history.replaceState(null,'',location.pathname+'?d='+j.d)}
    else{const j=await api({a:'stop',d:S.cur,m:draft.m,ph:draft.ph,...me},1);box.done[S.cur]=j.s;(box.w??={})[S.cur]=D().wish;put(S.cur,j.dog)}
    save();
   }catch(x){b.disabled=false;b.textContent=old;return er(x.message)}
  }else{
   if(late){D()[id=='fthx'?'thanks':'after']=v;return go('goal')}
-  if(w){S.dogs.mine={wish:draft.wish.trim(),days:3,owner:me,stops:[]};S.cur='mine'}
+  if(w){S.dogs.mine={wish:draft.wish.trim(),days:3,owner:me,stops:[],look:[...box.look]};S.cur='mine'}
   else D().stops.push({...me,m:draft.m?.trim()||'',ph:draft.ph,me:1});
  }
+ if(!w){box.coin+=10;S.pay=10}save();
  draft={n:me.n,p:me.p,c:me.c,pic:me.pic};S.to='';go('send')});
 app.addEventListener('click',async e=>{const a=e.target.closest('#line');if(!a||!LIVE||!prof)return;
  e.preventDefault();try{if(!liff.isApiAvailable('shareTargetPicker'))throw 0;const r=await liff.shareTargetPicker([{type:'text',text:$('#txt').value}],{isMultiple:false});if(r){a.textContent='渡しました。ありがとう';}}catch{location.href=a.href}});
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!=S.view&&(D()||v=='home'||v=='new')){S.view=v=='write'&&meIn()?'dog':v;render();scrollTo(0,0)}});
-const start=d=>{if(d?.S){S=d.S;draft=d.draft||{}}const v=location.hash.slice(1);if(V[v])S.view=v;render()};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!=S.view&&(D()||['home','new','shop'].includes(v))){S.view=v=='write'&&meIn()?'dog':v;render();scrollTo(0,0)}});
+const start=d=>{if(d?.S){S=d.S;draft=d.draft||{};Object.assign(box,d.box||{})}const v=location.hash.slice(1);if(V[v])S.view=v;render()};
 const live=async()=>{$('#bar').remove();render();
  if(LIFF)try{await new Promise((y,n)=>{const t=document.createElement('script');t.src='https://static.line-scdn.net/liff/edge/2/sdk.js';t.onload=y;t.onerror=n;document.head.append(t)});await liff.init({liffId:LIFF});if(liff.isLoggedIn()){const p=await liff.getProfile();prof={pic:p.pictureUrl||''};draft={n:p.displayName.slice(0,20),pic:prof.pic}}}catch(x){console.warn('LINE',x)}
- const d=new URLSearchParams(location.search).get('d');if(d)openDog(d);else go(location.hash=='#new'?'new':'home')};
+ const u=new URLSearchParams(location.search),d=u.get('d');if(d&&u.get('k')&&!box.own[d]){box.looks[d]=okLook(u.get('k')).join('');save()}if(d)openDog(d);else go(location.hash=='#new'?'new':'home')};
 if(LIVE)live();else{
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,draft}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,draft,box}));
 hot?.ready?hot.ready(start):start(hot?.data??{});}
 }
 </script></body></html>
