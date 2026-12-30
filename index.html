@@ -289,8 +289,8 @@ dialog:has(.win){width:min(420px,calc(100vw - 20px))}.wb .board{margin-bottom:18
 <script>
 // ▼ 設定。APIが空のままだと、見本の画面になります。
 const API  = 'https://script.google.com/macros/s/AKfycbzvzFz0Dkx_2zwFrTp8kEz35zqeLPcjayFWC6Lmry1xS_mrpCNH7ZbT00XlbNr-BjSb/exec';  // Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）
-const LINEID = '';  // LINEログイン用のLIFF ID。空のあいだ、公開版ではログインのボタンを出しません
-const BELL = false;  // 公式アカウントの用意ができて、お知らせが本当に届くと確かめられたら true にします
+const LINEID = '2013494460-XWZnWcf1';  // LINEログイン用のLIFF ID。空のあいだ、公開版ではログインのボタンを出しません
+const BELL = true;  // 公式アカウントの用意ができて、お知らせが本当に届くと確かめられたら true にします
 const LIFF = '';  // LINEミニアプリの本番用LIFF ID（なくてもリンクで回せます）
 const TEGATA = true;  // 検証中の無料手形。検証が終わったら true を false に変える
 // アンケート（Googleフォーム）のURL。入れるとアンケート犬が出てくる。空のあいだは、本番では出ない
@@ -835,7 +835,7 @@ hello:['おかげ犬が届きました',()=>`<p>やりたいことに、なか�
 priv:['情報の取り扱い',()=>`<ul class="why"><li>書いた願いや言葉、写真は、犬のページを開いた人に見えます。本名や連絡先は書かないでください。</li><li>LINEとひもづけた情報は、お知らせと記録の引き継ぎにのみ使います。</li><li>集まった情報は、授業の発表でのみ、誰のものか分からない形で使います。別のところに使ったり、譲渡したり、渡したりしません。</li><li>2027年3月には、すべての情報を削除します。</li></ul><a class="btn sub" href="privacy.html" target="_blank" rel="noopener">くわしく見る</a><button type="button" class="txtbtn" data-close>閉じる</button>`],
 bell:['LINEでお知らせを受け取る',()=>bellTxt()+'<button type="button" class="txtbtn" data-close>閉じる</button>'],
 back:['犬が帰る日時',()=>{const b=bellAt(S.cur),c=cal(),t=endOf();return `<p class="q">${when(t)}</p>${b?`<p>${b-t>6e5?`LINEのお知らせは、${when(b)}に送ります。`:'帰ってきたら、LINEでお知らせします。'}</p>`:bellOn()&&mine()&&lineOn()?`<p>この犬のお知らせは、いまは届きません。</p>${!box.ses?`<button type="button" class="btn line" data-pop="line">LINEでお知らせを受け取る</button>`:box.bl?.why=='friend'?`<button type="button" class="btn line" data-pop="bell">LINEでお知らせを受け取る</button>`:''}`:meIn()&&!mine()?thxBtn():''}<p>カレンダーに入れておくこともできます。</p><div class="two"><a class="btn sub" href="${esc(c.g)}" target="_blank" rel="noopener">Google</a><a class="btn sub" href="${esc(c.i)}" download="okageinu.ics">iPhoneなど</a></div><button type="button" class="txtbtn" data-close>閉じる</button>`}],
-about:['制作について',()=>`<p>「おかげ犬」は、京都芸術大学 大学院の課題で、学生のチーム（TEAM I）が作っている試作品です。大学の公式サービスではありません。</p><p>プログラムと、犬や人の絵は、Claude Code（Anthropic社のAI）を使って作っています。「お話」に出てくる浮世絵は、歌川広重の作品と見られる江戸時代の絵です。</p><p>このアプリの文章、イラスト、プログラムを、無断で転載したり、別のサービスに使ったりしないでください。みなさんが書いた言葉や写真の権利は、書いた人、撮った人にあります。</p><p class="note c">© 2026 おかげ犬 TEAM I</p><button type="button" class="btn red" data-close>閉じる</button>`],
+about:['制作について',()=>`<p>「おかげ犬」は、京都芸術大学 大学院の課題で、学生のチーム（TEAM I）が作っている試作品です。大学の公式サービスではありません。</p><p>プログラムと、犬や人の絵は、AIのClaude Codeで、「お伊勢さん」の絵はChatGPTで作りました。「お話」の浮世絵は、歌川広重の作品と見られます。</p><p>このアプリの文章、イラスト、プログラムを、無断で転載したり、別のサービスに使ったりしないでください。みなさんが書いた言葉や写真の権利は、書いた人、撮った人にあります。</p><p class="note c">© 2026 おかげ犬 TEAM I</p><button type="button" class="btn red" data-close>閉じる</button>`],
 line:['LINEとひもづける（任意）',()=>`${lineTxt}<p class="err" role="alert"></p><button type="button" class="btn line" data-line>LINEでログイン</button>`],
 words:['もらった言葉',()=>{const d=D();return d.stops.length?pager('words',d.stops.map((x,i)=>[x,i]),innerHeight>740?3:2,a=>`<ul class="words">${a.map(q=>word(...q)).join('')}</ul>`):'<p>まだ誰にも会っていません。</p>'}],
 road:['犬が歩いた道',()=>`<p class="note">${S.view=='dog'&&!mine()&&!meIn()?`あなたは${D().stops.length+1}番目です。`:''}コマを押すと、犬にくれたものが見られます。</p>${board(D(),S.view=='goal'||S.fin?1:0)}`],
